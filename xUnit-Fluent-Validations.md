@@ -2,4 +2,4 @@ I have included xUnit's fluent validation extensions, found at https://githu15.c
 
 I have added two more fluent validation methods
 - `ShouldStartWith(this string actualString, string expectedStartString)`
--  ShouldEndWith(this string actualString, string expectedEndString)
+-  `ShouldEndWith(this string actualString, string expectedEndString)`
