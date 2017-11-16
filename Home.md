@@ -17,6 +17,7 @@ The various groups of methods are:
 6. Various tools for getting test data, or file paths to test data
 7. A tool for applying a SQL script file to a EF Core database
 8. Tools for capturing EF Core logging.
+9. EfSchemaCompare: Tool to compare EF Core's view of the database with an actual database.
 
 This GitHub repository contains the source of the The NuGet package 
 [EfCore.TestSupport](https://www.nuget.org/packages/EfCore.TestSupport/)
