@@ -25,7 +25,11 @@ is the project `TestSupport` and various unit tests that check the project `Test
 
 ## Notes on running unit tests 
 
-In NET Core the unit tests can be run by Visual Studio Test Explorer, or any other test runner such as Resharper.
+### Running in NET Core
 
-In NET Framework accessing files or appsettings via my library fails when running via Visual Studio Test Explorer (but resharper works). This is because the NET Framework XUnit runner defaults to using a shadow copy. See issue #14 for the solution. 
+In NET Core the EfCore.TestSupport features work when running the unit tests via Visual Studio Test Explorer, or any other test runner such as Resharper.
+
+### Running in NET Framework
+
+In NET Framework, by default, EfCore.TestSupport methods that accessing files or appsettings fails when running via Visual Studio Test Explorer (but resharper works). This is because the NET Framework XUnit runner defaults to using a shadow copy. The solution is to add a XUnit configuration file to turn off the shadow copy. I have added a project called `Net472Test` to test this and you can find my [XUnit xunit.runner.json file here ](https://github.com/JonPSmith/EfCore.TestSupport/blob/master/Net472Test/xunit.runner.json) that provides the correct setup. NOTE: read the [XUnit config docs](https://xunit.github.io/docs/configuring-with-json) as you need to set the file properties for it to work.
 
