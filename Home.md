@@ -23,4 +23,9 @@ This GitHub repository contains the source of the The NuGet package
 [EfCore.TestSupport](https://www.nuget.org/packages/EfCore.TestSupport/)
 is the project `TestSupport` and various unit tests that check the project `TestSupport`.
 
+## Notes on running unit tests 
+
+In NET Core the unit tests can be run by Visual Studio Test Explorer, or any other test runner such as Resharper.
+
+In NET Framework accessing files or appsettings via my library fails when running via Visual Studio Test Explorer (but resharper works). This is because the NET Framework XUnit runner defaults to using a shadow copy. See issue #14 for the solution. 
 
