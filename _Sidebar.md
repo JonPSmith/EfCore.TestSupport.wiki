@@ -3,7 +3,7 @@
 * [EfSchemaCompare](https://www.thereformedprogrammer.net/ef-core-taking-full-control-of-the-database-schema/)
 
 #### Documentation
-* [[Home]]
+* [Home - summary](https://github.com/JonPSmith/EfCore.TestSupport/wiki)
 * [[xUnit Fluent Validations]]
 * [Sqlite in-mem database](https://github.com/JonPSmith/EfCore.TestSupport/wiki/1.-Sqlite-in-memory-test-database)
 * [Using appsettings.json](https://github.com/JonPSmith/EfCore.TestSupport/wiki/3a.-appsettings.json-file)
