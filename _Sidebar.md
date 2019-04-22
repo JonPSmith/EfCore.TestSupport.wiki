@@ -1,10 +1,10 @@
-## [[Home]]
+#### [[Home]]
 
-## Articles
+#### Articles
 * [Sqlite in-mem database](https://www.thereformedprogrammer.net/using-in-memory-databases-for-unit-testing-ef-core-applications/)
 * [EfSchemaCompare](https://www.thereformedprogrammer.net/ef-core-taking-full-control-of-the-database-schema/)
 
-## Documentation
+#### Documentation
 * [[xUnit Fluent Validations]]
 * [Sqlite in-mem database](https://github.com/JonPSmith/EfCore.TestSupport/wiki/1.-Sqlite-in-memory-test-database)
 * [Using appsettings.json](https://github.com/JonPSmith/EfCore.TestSupport/wiki/3a.-appsettings.json-file)
@@ -18,6 +18,6 @@
    * [How to use](https://github.com/JonPSmith/EfCore.TestSupport/wiki/How-to-use-the-EfSchemaCompare-feature)
    * [Configuration](https://github.com/JonPSmith/EfCore.TestSupport/wiki/EfSchemaCompare-config)
    * [Limitations](https://github.com/JonPSmith/EfCore.TestSupport/wiki/EfSchemaCompare-limitations)
-* [Seed from Production feature](https://github.com/JonPSmith/EfCore.TestSupport/wiki/Seed-from-Production-feature)
+* [Seed from Production](https://github.com/JonPSmith/EfCore.TestSupport/wiki/Seed-from-Production-feature)
    * [1a. Extract stage](#)
    *
