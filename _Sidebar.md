@@ -20,4 +20,5 @@
    * [Limitations](https://github.com/JonPSmith/EfCore.TestSupport/wiki/EfSchemaCompare-limitations)
 * [Seed from Production](https://github.com/JonPSmith/EfCore.TestSupport/wiki/Seed-from-Production-feature)
    * [1a. Extract stage](#)
-   *
+   * [1b. Extract+anonymise](#)
+   * [2. ](https://github.com/JonPSmith/EfCore.TestSupport/wiki/Seed-from-Production-seed-stage)
