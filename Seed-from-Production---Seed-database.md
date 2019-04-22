@@ -1,0 +1,1 @@
+Having run the extract stage you will have a JSON file with the identifying string you provided in the extract stage (typically the database name, but can be just string). In the "seed" stage you read back that data and write it to the unit test database. Here is an example taken from the unit test class [ 
