@@ -28,4 +28,4 @@ public void ExampleSeedDatabase()
 ```
 
 ### Performance tip
-If you have add a large number of entities/rows (say >1,000) then you may find EF Core is a bit slow. One thing you can do is remove this running of the ChangeTracker because the Add/AddRange method will set its state for you. You do this by setting  the ChangeTracker.AutoDetectChangesEnabled to false when calling SaveChanges to seed the database.
+If you have add a large number of entities/rows (say >1,000) then you may find the `SaveChanges` method is a bit slow. One thing you can do is remove this running of the ChangeTracker because the Add/AddRange method will set its state for you. You do this by setting  the ChangeTracker.AutoDetectChangesEnabled to false when calling SaveChanges to seed the database.
