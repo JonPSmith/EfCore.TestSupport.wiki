@@ -15,9 +15,9 @@
 * [Run SQL Script extension](https://github.com/JonPSmith/EfCore.TestSupport/wiki/7.-Run-SQL-Script)
 * [Capture EF Core logging](https://github.com/JonPSmith/EfCore.TestSupport/wiki/8.-Capture-EF-Core-logging)
 * [EfSchemaCompare](https://github.com/JonPSmith/EfCore.TestSupport/wiki/9.-EfSchemaCompare)
-   * [[How to use the EfSchemaCompare feature]]
-   * [[EfSchemaCompare config]]
-   * [[EfSchemaCompare limitations]]
-* [[Seed from Production feature]]
-   * [[Seed from Production - Extract stage]]
+   * [How to use](https://github.com/JonPSmith/EfCore.TestSupport/wiki/How-to-use-the-EfSchemaCompare-feature)
+   * [Configuration](https://github.com/JonPSmith/EfCore.TestSupport/wiki/EfSchemaCompare-config)
+   * [Limitations](https://github.com/JonPSmith/EfCore.TestSupport/wiki/EfSchemaCompare-limitations)
+* [Seed from Production feature](https://github.com/JonPSmith/EfCore.TestSupport/wiki/Seed-from-Production-feature)
+   * [1a. Extract stage](#)
    *
