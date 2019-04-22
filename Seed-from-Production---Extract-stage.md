@@ -1,4 +1,4 @@
-The code below shows the extraction of data from production database, without any anonymisation (see [this link](!!!) for anonymisation version.
+The code below shows the extraction of data from production database, without any anonymisation (see [this link](https://github.com/JonPSmith/EfCore.TestSupport/wiki/Seed-from-Production---Anonymization) for anonymisation version).
 
 ```csharp
 [RunnableInDebugOnly(DisplayName = "Needs database XYZ")]
