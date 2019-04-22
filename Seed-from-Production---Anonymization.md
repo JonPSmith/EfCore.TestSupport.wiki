@@ -2,12 +2,14 @@
 
 You can optionally anonymise names, emails, addresses etc. that were in your production database to ensure no personal data is contained in the unit tests. This can be done during the extract stage so that all personal data is removed before it is stored as a JSON file. 
 
-You signify what class+property you want anonymised via the `DataResetterConfig`'s method `AddToAnonymiseList`. See an example below:
+You signify what class+property you want anonymised via the `DataResetterConfig`'s method `AddToAnonymiseList`. See an example set of lines that would replace the `var resetter = new DataResetter(context);` line in the [non-anonymise version](https://github.com/JonPSmith/EfCore.TestSupport/wiki/Seed-from-Production---Extract-stage):
 
 ```csharp
+//... first part same as simple extract stage
 var config = new DataResetterConfig();
 config.AddToAnonymiseList<Author>(x => x.Name, "FullName");
 var resetter = new DataResetter(context, config);
+//... last part same as simple extract stage
 ```
 
 This will anonymise the property called `Name` in every instance of the `Author` class in the data provided. *NOTE: this process uses Reflection, so it can anonymise properties which have private setters.*
