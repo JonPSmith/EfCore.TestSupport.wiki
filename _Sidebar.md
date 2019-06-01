@@ -20,4 +20,4 @@
 * [Seed from Production](https://github.com/JonPSmith/EfCore.TestSupport/wiki/Seed-from-Production-feature)
    * [1a. Extract stage](https://github.com/JonPSmith/EfCore.TestSupport/wiki/Seed-from-Production---Extract-stage)
    * [1b. Anonymization](https://github.com/JonPSmith/EfCore.TestSupport/wiki/Seed-from-Production---Anonymization)
-   * [2.  Seed stage](https://github.com/JonPSmith/EfCore.TestSupport/wiki/Seed-from-Production-seed-stage)
+   * [2.  Seed stage](https://github.com/JonPSmith/EfCore.TestSupport/wiki/Seed-from-Production---Seed-database)
