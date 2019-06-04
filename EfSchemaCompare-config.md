@@ -11,8 +11,8 @@ If there are tables in your database that EF Core doesn't access then you need t
 about them, otherwise it will output a message saying there are extra tables you are not accessing from EF Core.
 You do this by providing a comma delimited list of table names, with an optional schema name if needed.
 Here are two examples of a table name
-* `MyTable` - this has no schema, so the default schema of the database will be used
-* `Dbo.MyTable` - this defines the schema to be `Dbo`, - a full stop separates the schema name from the table name.
+   * `MyTable` - this has no schema, so the default schema of the database will be used
+   * `Dbo.MyTable` - this defines the schema to be `Dbo`, - a full stop separates the schema name from the table name.
 
 *NOTE: The comparison is case insensitive.*  
 Here is an example of configuring the comparer to not look at the tables `Orders` and `LineItem`
