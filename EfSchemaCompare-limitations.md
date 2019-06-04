@@ -1,5 +1,3 @@
-# EfSchemaCompare limitations
-
 There are a few limitations on what the EfSchemaCompare feature can check.
 
 ## Checks that the system can't do 
