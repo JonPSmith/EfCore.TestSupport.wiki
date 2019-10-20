@@ -1,5 +1,7 @@
 ## Overview
 
+**NOTE: Read the article [Getting better data for unit testing your EF Core applications](https://www.thereformedprogrammer.net/getting-better-data-for-unit-testing-your-ef-core-applications/) for a longer explanation.**
+
 This library contains a feature that can help you set up realistic test data in your unit tests by taking data from a production database, cleaning it and storing it locally as a JSON file. It consist of two parts:
 
 1. **Extract stage** which:
