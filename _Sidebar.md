@@ -9,6 +9,7 @@
 * [Using appsettings.json](https://github.com/JonPSmith/EfCore.TestSupport/wiki/3a.-appsettings.json-file)
 * [Creating connection strings](https://github.com/JonPSmith/EfCore.TestSupport/wiki/3b.-Creating-connection-strings)
 * [Create SQL Server options](https://github.com/JonPSmith/EfCore.TestSupport/wiki/4.-Create-SQL-Server-databases)
+* [Create Cosmos DB options](https://github.com/JonPSmith/EfCore.TestSupport/wiki/Create-Cosmos-DB-options)
 * [How to wipe existing Db](https://github.com/JonPSmith/EfCore.TestSupport/wiki/5.-Quickly-create-empty-database)
 * [Save/load file helper](https://github.com/JonPSmith/EfCore.TestSupport/wiki/6.-Test-Data-tools)
 * [Run SQL Script extension](https://github.com/JonPSmith/EfCore.TestSupport/wiki/7.-Run-SQL-Script)
