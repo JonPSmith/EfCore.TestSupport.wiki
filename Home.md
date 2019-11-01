@@ -13,6 +13,7 @@ The various groups of methods are listed below (see sidebar for links):
 * Helpers to create an InMemory database for unit testing
 * Helpers to create connection strings with a unique database name (via appsetting.json)
 * Helpers for creating unique SQL Server databases for unit testing
+* Helpers to create Cosmos DB databases linked to Azure Cosmos DB Emulator
 * Helpers for creating an empty database, and deleting SQL unit test databases
 * Various tools for getting test data, or file paths to test data
 * A tool for applying a SQL script file to a EF Core database
