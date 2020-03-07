@@ -5,7 +5,7 @@ There are a few limitations on what the EfSchemaCompare feature can check.
 
 ## Checks that don't always work properly
 1. There are some limitations around setting default values (EF Core fluent command `.HasDefaultValue("...")`). 
-    * The format of `string`, `DataTime`, `Enums`, and `bool` in the database are different to the C# version, and for some the format also changes between database servers. You might want to suppress this test using `AddIgnoreCompareLog` - [see this example](https://github.com/JonPSmith/EfCore.TestSupport/blob/master/Test/UnitTests/EfSchemaCompare/Issue015Tests.cs#L62-L78).
+    * The format of `string`, `DataTime`, `Enums`, and `bool` in the database are different to the C# version, and for some the format also changes between database servers. You might want to suppress this test using `AddIgnoreCompareLog` - [see this example](https://github.com/JonPSmith/EfCore.TestSupport/blob/master/Test/UnitTests/EfSchemaCompare/Issue015Tests.cs#L82-L85) of how to tell EfSchemaCompare to ignore Default values.
     * If you set a default value that is the default for that class, then EF Core doesn't report that which results in `ValueGenerated` errors. 
 2. The format of a computed column (EF Core fluent command `.HasComputedColumnSql("...")`) may differ to your original, e.g. it will have extra brackets. You can normally fix that by changing your C# side string to be the same as the one in the database.
 
