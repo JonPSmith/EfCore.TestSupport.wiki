@@ -1,0 +1,1 @@
+# Version 3.2.0 - Create Cosmos DB options
