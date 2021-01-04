@@ -5,7 +5,7 @@
 #### Documentation
 * [Home - summary](https://github.com/JonPSmith/EfCore.TestSupport/wiki)
 * [[xUnit Fluent Validations]]
-* [Sqlite in-mem database](https://github.com/JonPSmith/EfCore.TestSupport/wiki/1.-Sqlite-in-memory-test-database)
+* [Sqlite in-mem database](https://github.com/JonPSmith/EfCore.TestSupport/wiki/Sqlite-in-memory-test-database)
 * [Using appsettings.json](https://github.com/JonPSmith/EfCore.TestSupport/wiki/3a.-appsettings.json-file)
 * [Creating connection strings](https://github.com/JonPSmith/EfCore.TestSupport/wiki/3b.-Creating-connection-strings)
 * [Create SQL Server options](https://github.com/JonPSmith/EfCore.TestSupport/wiki/4.-Create-SQL-Server-databases)
