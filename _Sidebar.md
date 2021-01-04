@@ -10,3 +10,6 @@
 * [Run SQL Script extension](https://github.com/JonPSmith/EfCore.TestSupport/wiki/Run-SQL-Script)
 * [Capture EF Core logging](https://github.com/JonPSmith/EfCore.TestSupport/wiki/Capture-EF-Core-logging)
 * [[xUnit Fluent Validations]]
+
+#### Version 3.2.0
+* [EF Core 3 docs](https://github.com/JonPSmith/EfCore.TestSupport/wiki/Old-docs)
