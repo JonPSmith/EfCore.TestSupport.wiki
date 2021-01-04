@@ -1,0 +1,1 @@
+# Ways to make sure your database has an up-to-date schema and is empty
