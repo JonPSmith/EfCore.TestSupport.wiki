@@ -1,20 +1,14 @@
-## Extension for setting up Cosmos DB options linked to Azure Cosmos DB Emulator
+# Setting up Cosmos DB options linked to Azure Cosmos DB Emulator
 
 If you are testing Cosmos DB, then the [Azure Cosmos DB Emulator](https://docs.microsoft.com/en-us/azure/cosmos-db/local-emulator) is a great tool to use. It runs locally on the development system and allows you to test Cosmos DB queries without paying for a Cosmos DB database on Azure.
 
-I have added two versions of the extension methods. Both of then creates Cosmos DB options where the Database/Container is held in the Azure Cosmos DB Emulator, but offer different options to define the database name
-
-They are:
-
-### `this.GetCosmosDbToEmulatorOptions<T>()`
-
-This uses the given object's name as the database name. Here is an example:
+Here is an example of using the `CreateUniqueClassCosmosDbEmulator<T>` method, which takes the class as the name of the database. 
 
 ```c#
 public async Task TestAddCosmosBookWithReviewsOk()
 {
     //SETUP
-    var options = this.GetCosmosDbToEmulatorOptions<CosmosDbContext>();
+    var options = this.CreateUniqueClassCosmosDbEmulator<CosmosDbContext>();
     using var context = new CosmosDbContext(options);
     await context.Database.EnsureDeletedAsync();
     await context.Database.EnsureCreatedAsync();
@@ -34,31 +28,40 @@ public async Task TestAddCosmosBookWithReviewsOk()
 }
 ```
 
-You do have the option to make a database name unique to the method that calls it by setting the `makeMethodUnique` parameter to true. e.g.
+## Ability to add extra options to the `DbContextOptionsBuilder<T>`
 
+All the previous extension methods have an optional parameter that allows you to set extra options at the `DbContextOptionsBuilder<T>` level. Below is part of the unit tests showing how to add/override options.
 
 ```c#
-public async Task TestWithDatabaseNameUniqueOk()
+//... previous code removed to focus on the feature
+var options = this.CreateUniqueClassCosmosDbEmulator<BookContext>(
+    builder => builder.UseQueryTrackingBehavior(QueryTrackingBehavior.NoTracking)); //sets a tracking behavior
+using (var context = new BookContext(options))
 {
-    //SETUP
-    var options = this.GetCosmosDbToEmulatorOptions<CosmosDbContext>(true);
-    using var context = new CosmosDbContext(options);
-
-    //... etc.
+    //VERIFY
+    var book = context.Books.First();
+    context.Entry(book).State.ShouldEqual(EntityState.Detached);
 }
 ```
 
-### `"DatabaseName".GetCosmosDbToEmulatorOptions<T>()`
+## The `CreateUniqueMethodOptions()` extension method
 
-This uses the given string as the database name. e.g.
+This returns a Cosmos DB options with the connection string from the `appsettings.json` file but the name of the database now has the type name of the object (which should be `this`) followed by the method name as a suffix. See test code below
 
 ```c#
-public async Task TestWithGivenNameOk()
+[Fact]
+public void TestSqlServerUniqueMethodOk()
 {
-    //SETUP
-    var options = "MyDatabasName".GetCosmosDbToEmulatorOptions<CosmosDbContext>(true);
-    using var context = new CosmosDbContext(options);
-
-    //... etc.
+    var options = this.CreateUniqueMethodCosmosDbEmulator<EfCoreContext>();
+    using var context = new EfCoreContext(options))
+    
+    //... other parts left out   
 }
 ```
+
+*NOTE: You shouldn't really need the `CreateUniqueMethodOptions<T>` method, as xUnit runs the methods inside a test class serially, so `CreateUniqueClassOptions<T>` should be enough to avoid parallel unit tests accessing the same database.*
+
+## ...WithLogTo
+
+There are variations of these methods that include logging output - see [Tools for capturing EF Core logging](https://github.com/JonPSmith/EfCore.TestSupport/wiki/Tools-for-capturing-EF-Core-logging) for more info.
+

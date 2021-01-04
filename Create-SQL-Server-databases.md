@@ -25,16 +25,15 @@ public void TestSqlServerUniqueClassOk()
 }
 ```
 
-It has one, optional bool parameter of `throwOnClientServerWarning` which defaults to true, which means EF Core will throw an exception if a `QueryClientEvaluationWarning` is logged. Setting it to false turns off the exception.
-
 ## Ability to add extra options to the `DbContextOptionsBuilder<T>`
 
-All the previous extension methods have an optional parameter that allows you to set extra options at the `DbContextOptionsBuilder<T>` level. Below is part of the unit tests showing how to add/override options.
+The SQL Server options extension methods have an optional parameter that allows you to set extra options at the `DbContextOptionsBuilder<T>` level. Below is part of the unit tests showing how to add/override options.
 
 ```c#
 //... previous code removed to focus on the feature
-var options = this.CreateUniqueMethodOptions<BookContext>(
-    builder => builder.UseQueryTrackingBehavior(QueryTrackingBehavior.NoTracking)); //sets a tracking behavior
+var options = this.CreateUniqueClassOptions<BookContext>(
+     //sets a tracking behavior
+    builder => builder.UseQueryTrackingBehavior(QueryTrackingBehavior.NoTracking));
 using (var context = new BookContext(options))
 {
     //VERIFY
@@ -65,3 +64,7 @@ public void TestSqlServerUniqueMethodOk()
 ```
 
 *NOTE: You shouldn't really need the `CreateUniqueMethodOptions<T>` method, as xUnit runs the methods inside a test class serially, so `CreateUniqueClassOptions<T>` should be enough to avoid parallel unit tests accessing the same database.*
+
+## ...WithLogTo
+
+There are variations of these methods that include logging output - see [Tools for capturing EF Core logging](https://github.com/JonPSmith/EfCore.TestSupport/wiki/Tools-for-capturing-EF-Core-logging) for more info.

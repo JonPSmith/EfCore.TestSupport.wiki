@@ -1,6 +1,6 @@
 # Tools for capturing EF Core logging
 
-EF Core 5 introduced the [`LogTo` method](https://docs.microsoft.com/en-us/ef/core/logging-events-diagnostics/simple-logging) that makes logging in unit tests and demos really easy. I have therefore converted my database option builders ([SQLite in-memory](https://github.com/JonPSmith/EfCore.TestSupport/wiki/Sqlite-in-memory-test-database) and [SQL Server](https://github.com/JonPSmith/EfCore.TestSupport/wiki/Create-SQL-Server-databases)) to use the `LogTo` approach.
+EF Core 5 introduced the [`LogTo` method](https://docs.microsoft.com/en-us/ef/core/logging-events-diagnostics/simple-logging) that makes logging in unit tests and demos really easy. I have therefore converted my database option builders ([SQLite in-memory](https://github.com/JonPSmith/EfCore.TestSupport/wiki/Sqlite-in-memory-test-database), [SQL Server](https://github.com/JonPSmith/EfCore.TestSupport/wiki/Create-SQL-Server-databases) and [Cosmos DB(https://github.com/JonPSmith/EfCore.TestSupport/wiki/Create-Cosmos-DB-options)]) to use the `LogTo` approach.
 
 ## Example of writing the logs to the xUnit window
 
@@ -20,8 +20,7 @@ public class TestOptionsWithLogTo
     public void TestEfCoreLoggingExampleOfOutputToConsole()
     {
         //SETUP
-        var options = SqliteInMemory.
-            CreateOptionsWithLogTo<BookContext>
+        var options = SqliteInMemory.CreateOptionsWithLogTo<BookContext>
             (_output.WriteLine);
         using var context = new BookContext(options);
     

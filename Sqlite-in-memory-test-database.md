@@ -1,23 +1,22 @@
 # Helpers to create an in-memory Sqlite database
 
-## Why SQLite in-memory databases are good for unit tests, but doesn't work for ever app
+## Should I use SQLite in-memory database or a database like my  production system?
 
-SQLite in-memory are a great way to unit test your EF Core code, even if your production database is of a different type, say SQL Servers. That's because:
+You can use SQLite in-memory databases for unit testing your EF Core code, even if your production database is of a different type, say SQL Servers. BUT(!) if your production database isn't using a SQLite database, then you can have problems, mainly around SQL commands and some types such as `decimal`.  So, if in doubt, always test using the same database type as your production system uses.
+
+*NOTE: I give a lot more information on how to decide if you can use a SQLite in-memory database in chapter 17 of my book, [Entity Framework Core in Action, second edition](https://bit.ly/EfCoreBookEd2).
+
+But if you can use SQLite in-memory databases fr unit testing, then you get these features:
 
 1. The database schema is always up to date.
-2. The database is empty, which is a good starting point for a unit test. 
+2. The database is empty, which is a good starting point for a unit test.
 3. Running your unit test in parallel works because each database is held locally in each test.
 4. Your unit tests will run successfully in the Test part of a DevOps pipeline without any other settings.
 5. Your unit tests are faster.
 
-BUT(!) if your production database isn't using a SQLite database, then you can have problems, mainly around SQL commands and some types such as `decimal`.  So, if in doubt, always test using the same database type as your production system uses.
-
-*NOTE: I give a lot more information on how to decide if you can use a SQLite in-memory database in chapter 17 of my book, [Entity Framework Core in Action, second edition](https://bit.ly/EfCoreBookEd2) 
-
 ## How to create options for SQLite in-memory database
 
-The `SqliteInMemory.CreateOptions<T>` method will create options that will
-provide a sqlite, in-memory database for unit testing. The code below shows how is can be used to create .
+The `SqliteInMemory.CreateOptions<T>` method will create options that will provide a SQLite, in-memory database for unit testing. The code below shows how is can be used to create .
 
 ```c#
 [Fact]
@@ -154,3 +153,24 @@ public void TestSqliteThreeInstancesOk()
 ```
 
 *NOTE the call to `options.TurnOnDispose();` before the last application DbContext.*
+
+## Ability to add extra options to the `DbContextOptionsBuilder<T>`
+
+The SQLite in-memory options extension methods have an optional parameter that allows you to set extra options at the `DbContextOptionsBuilder<T>` level. Below is part of the unit tests showing how to add/override options.
+
+```c#
+//... previous code removed to focus on the feature
+var options = SqliteInMemory.CreateOptions<BookContext>(
+    //sets a tracking behavior
+    builder => builder.UseQueryTrackingBehavior(QueryTrackingBehavior.NoTracking)); 
+using (var context = new BookContext(options))
+{
+    //VERIFY
+    var book = context.Books.First();
+    context.Entry(book).State.ShouldEqual(EntityState.Detached);
+}
+```
+
+## ...WithLogTo
+
+There are variations of these methods that include logging output - see [Tools for capturing EF Core logging](https://github.com/JonPSmith/EfCore.TestSupport/wiki/Tools-for-capturing-EF-Core-logging) for more info.
