@@ -66,8 +66,7 @@ public void TestEfCoreLoggingCheckSqlOutputShowLog()
             DbLoggerCategory.Database.Command.Name
         }
     };
-    var options = SqliteInMemory
-        .CreateOptionsWithLogTo<BookContext>
+    var options = SqliteInMemory.CreateOptionsWithLogTo<BookContext>
         (log => logs.Add(log), logToOptions);
 
     using var context = new BookContext(options);
