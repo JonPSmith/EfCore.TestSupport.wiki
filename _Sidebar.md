@@ -1,7 +1,3 @@
-#### Articles
-* [Sqlite in-mem database](https://www.thereformedprogrammer.net/using-in-memory-databases-for-unit-testing-ef-core-applications/)
-* [EfSchemaCompare](https://www.thereformedprogrammer.net/ef-core-taking-full-control-of-the-database-schema/)
-
 #### Documentation
 * [Home - summary](https://github.com/JonPSmith/EfCore.TestSupport/wiki)
 * [[xUnit Fluent Validations]]
