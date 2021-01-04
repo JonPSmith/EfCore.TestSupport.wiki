@@ -2,15 +2,15 @@
 
 This document has links to documentation for the EfCore.TestSupport, version 3.2.0.
 
-* [Helpers to create an in-memory Sqlite database for unit testing](https://github.com/JonPSmith/EfCore.TestSupport/wiki/1.-Sqlite-in-memory-test-database)
-* [Helpers to create connection strings with a unique database name (via appsetting.json)](https://github.com/JonPSmith/EfCore.TestSupport/wiki/3a.-appsettings.json-file)
-* [Helpers for creating unique SQL Server databases for unit testing](https://github.com/JonPSmith/EfCore.TestSupport/wiki/3b.-Creating-connection-strings)
-* [Helpers for creating unique SQL Server databases for unit testing](https://github.com/JonPSmith/EfCore.TestSupport/wiki/4.-Create-SQL-Server-databases)
+* [Helpers to create a Sqlite in-memory database for unit testing](https://github.com/JonPSmith/EfCore.TestSupport/wiki/Version320---Sqlite-in-memory-test-database)
+* [Helpers to create connection strings with a unique database name (via appsetting.json)](https://github.com/JonPSmith/EfCore.TestSupport/wiki/Using-appsettings.json-file-in-unit-tests)
+* [Helpers for creating unique SQL Server databases for unit testing](https://github.com/JonPSmith/EfCore.TestSupport/wiki/Creating-connection-strings)
+* [Helpers for creating unique SQL Server databases for unit testing](https://github.com/JonPSmith/EfCore.TestSupport/wiki/Version320---Helpers-for-creating-an-empty-database,-and-deleting-SQL-unit-test-databases)
 * [Helpers to create Cosmos DB databases linked to Azure Cosmos DB Emulator](https://github.com/JonPSmith/EfCore.TestSupport/wiki/Create-Cosmos-DB-options)
 * [Ways to make sure your database has an up-to-date schema and is empty](https://github.com/JonPSmith/EfCore.TestSupport/wiki/5.-Quickly-create-empty-database)
-* [Various tools for getting test data, or file paths to test data](https://github.com/JonPSmith/EfCore.TestSupport/wiki/6.-Test-Data-tools)
-* [A tool for applying a SQL script file to a EF Core database](https://github.com/JonPSmith/EfCore.TestSupport/wiki/7.-Run-SQL-Script)
-* [Tools for capturing EF Core logging](https://github.com/JonPSmith/EfCore.TestSupport/wiki/8.-Capture-EF-Core-logging)
+* [Various tools for getting test data, or file paths to test data](https://github.com/JonPSmith/EfCore.TestSupport/wiki/Test-Data-tools)
+* [A tool for applying a SQL script file to a EF Core database](https://github.com/JonPSmith/EfCore.TestSupport/wiki/Run-SQL-Script)
+* [Tools for capturing EF Core logging](https://github.com/JonPSmith/EfCore.TestSupport/wiki/Version320---Capture-EF-Core-logging)
 * [EfSchemaCompare, a tool for people using SQL scripts to migrate their database](https://github.com/JonPSmith/EfCore.TestSupport/wiki/9.-EfSchemaCompare)
    * [How to use](https://github.com/JonPSmith/EfCore.TestSupport/wiki/How-to-use-the-EfSchemaCompare-feature)
    * [Configuration](https://github.com/JonPSmith/EfCore.TestSupport/wiki/EfSchemaCompare-config)
