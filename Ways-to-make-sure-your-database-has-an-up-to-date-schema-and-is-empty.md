@@ -61,10 +61,8 @@ Then when you call the `DeleteAllUnitTestDatabases` method it will wipe all the 
 Here is a unit test, guarded by the attribute `[RunnableInDebugOnly]`, that you should run after a change to your `DbContext` or entity classes.
 
 ```c#
-//Run this method to wipe ALL the test databases using 
-//your appsetting.json connection string
-//You need to run it in debug mode - that stops the 
-//unit test being run when you "run all" unit tests
+//Run this method to wipe ALL the test databases using your appsetting.json connection string
+//You need to run it in debug mode - that stops the unit test being run when you "run all" unit tests
 [RunnableInDebugOnly]
 public void DeleteAllTestDatabasesOk() 
 {

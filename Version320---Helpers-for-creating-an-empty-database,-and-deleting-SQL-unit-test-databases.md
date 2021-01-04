@@ -47,13 +47,14 @@ So, if you change your `DbContext` or entity classes then the schema of the test
 The solution to this is the `DeleteAllUnitTestDatabases` method.
 
 ### The `DeleteAllUnitTestDatabases` extension method
+
 This method will delete ALL the databases that start with the database name in you `appsettings.json` file
-(see [3. Creating connection strings](https://github.com/JonPSmith/EfCore.TestSupport/wiki/3.-Creating-connection-strings)). 
+(see [Creating connection strings](https://github.com/JonPSmith/EfCore.TestSupport/wiki/Creating-connection-strings)). 
 
 Here is a unit test, guarded by the attribute `[RunnableInDebugOnly]`, that you should run
 after a change to your `DbContext` or entity classes.
-```
 
+```c#
 //Run this method to wipe ALL the test databases using your appsetting.json connection string
 //You need to run it in debug mode - that stops it being run when you "run all" unit tests
 [RunnableInDebugOnly]
@@ -64,5 +65,6 @@ public void DeleteAllTestDatabasesOk()
     _output.WriteLine( "This deleted {0} databases.", numDeleted);
 }
 ```
+
 Once `DeleteAllUnitTestDatabases` has finished then when you run your unit tests they will
 create a new database, which will have the new schema defined by the current `DbContext` or entity classes. 
