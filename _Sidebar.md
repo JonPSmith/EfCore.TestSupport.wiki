@@ -13,4 +13,4 @@
 
 #### EfCore.TestSupport, version 3.2.0
 * [EF Core 3 docs](https://github.com/JonPSmith/EfCore.TestSupport/wiki/Old-docs)
-* [Upgrade to TestSupport v5](https://github.com/JonPSmith/EfCore.TestSupport/blob/master/Version5UpgradeDocs)
+* [Upgrade to TestSupport v5](https://github.com/JonPSmith/EfCore.TestSupport/blob/master/Version5UpgradeDocs.md)
