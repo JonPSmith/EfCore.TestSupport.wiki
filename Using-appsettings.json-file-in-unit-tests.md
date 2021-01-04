@@ -1,4 +1,4 @@
-## 3. Using appsettings.json file in unit tests
+## Using appsettings.json file in unit tests
 
 It is sometimes useful to have somewhere you can put variable data for use in your unit tests.
 I have a small static class called [`AppSettings`](https://github.com/JonPSmith/EfCore.TestSupport/blob/master/TestSupport/Helpers/AppSettings.cs)
