@@ -2,7 +2,11 @@
 
 The NuGet package [EfCore.TestSupport](https://www.nuget.org/packages/EfCore.TestSupport/) is a library containing methods to help you unit test applications that use [Entity Framework Core](https://docs.microsoft.com/en-us/ef/core/index) for database access. The examples in this documentation uses [xUnit](https://xunit.net/), but these methods can be used with other unit test packages.
 
-**This documentation is for EfCore.TestSupport version 5 or above**, which old works for EF Core 5.1 and above. If are using the older versions of EF Core you need [EfCore.TestSupport, version 3.2.0](https://www.nuget.org/packages/EfCore.TestSupport/3.2.0), and see the [Version 3.2.0 docs](https://github.com/JonPSmith/EfCore.TestSupport/wiki/Old-docs).
+## What versions does this documentation cover?
+
+**This documentation is for EfCore.TestSupport version 5 or above, which only works for EF Core 5.1 and above**. NOTE: If you are looking for the EfSchemaCompare feature, it now has its own [EfCore.SchemaCompare](https://github.com/JonPSmith/EfCore.SchemaCompare) project/NuGet package.*
+
+## The documentation topics are
 
 This wiki defines the various groups and the signatures of the methods.
 The various groups of methods are listed below (**see sidebar for links**):
@@ -17,9 +21,9 @@ The various groups of methods are listed below (**see sidebar for links**):
 * Tools for capturing EF Core logging.
 * xUnit Fluent Validations.
 
-*NOTE: If you are looking for the EfSchemaCompare feature, it now has its own [EfCore.SchemaCompare](https://github.com/JonPSmith/EfCore.SchemaCompare) project/NuGet package.*
-
 This GitHub repository contains the source of the The NuGet package 
 [EfCore.TestSupport](https://www.nuget.org/packages/EfCore.TestSupport/) is the project `TestSupport` and various unit tests that check the project `TestSupport`.
 
+## What about older versions?
 
+If are using the older versions of EF Core like that supports EF Core 2.1, 3, and 3.1, then you need [EfCore.TestSupport, Version 3.2.0](https://www.nuget.org/packages/EfCore.TestSupport/3.2.0). The documentation for this older version can be found via the [Version 3.2.0 docs](https://github.com/JonPSmith/EfCore.TestSupport/wiki/Old-docs) link.

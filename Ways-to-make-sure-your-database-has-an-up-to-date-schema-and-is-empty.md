@@ -1,4 +1,4 @@
-# Making sure your database is up-to-date schema and empty
+# Making sure your database has an up-to-date schema and empty
 
 Once you have got a unique  name for your unit test database the next challenge is to:
 
