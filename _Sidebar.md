@@ -1,4 +1,4 @@
-#### Documentation
+#### Current documentation
 * [Home - summary](https://github.com/JonPSmith/EfCore.TestSupport/wiki)
 * [Sqlite in-mem database](https://github.com/JonPSmith/EfCore.TestSupport/wiki/Sqlite-in-memory-test-database)
 * [Using appsettings.json](https://github.com/JonPSmith/EfCore.TestSupport/wiki/Using-appsettings.json-file-in-unit-tests)
@@ -11,5 +11,5 @@
 * [Capture EF Core logging](https://github.com/JonPSmith/EfCore.TestSupport/wiki/Capture-EF-Core-logging)
 * [[xUnit Fluent Validations]]
 
-#### Version 3.2.0
+#### EfCore.TestSupport, version 3.2.0
 * [EF Core 3 docs](https://github.com/JonPSmith/EfCore.TestSupport/wiki/Old-docs)
