@@ -1,10 +1,8 @@
 # Welcome to the EfCore.TestSupport wiki!
 
-The NuGet package 
-[EfCore.TestSupport](https://www.nuget.org/packages/EfCore.TestSupport/)
-is a netstandard2.0 library containing methods to help you unit test applications that use
-[Entity Framework Core](https://docs.microsoft.com/en-us/ef/core/index)
-for database access. 
+The NuGet package [EfCore.TestSupport](https://www.nuget.org/packages/EfCore.TestSupport/) is a library containing methods to help you unit test applications that use [Entity Framework Core](https://docs.microsoft.com/en-us/ef/core/index) for database access. The examples in this documentation uses [xUnit](https://xunit.net/), but these methods can be used with other unit test packages.
+
+**This documentation is for EfCore.TestSupport version 5 or above**, which old works for EF Core 5.1 and above. If are using the older versions of EF Core you need [EfCore.TestSupport, version 3.2.0](https://www.nuget.org/packages/EfCore.TestSupport/3.2.0), and see the [Version 3.2.0 docs](#).
 
 This wiki defines the various groups and the signatures of the methods.
 The various groups of methods are listed below (see sidebar for links):
