@@ -4,8 +4,12 @@ The NuGet package [EfCore.TestSupport](https://www.nuget.org/packages/EfCore.Tes
 
 ## What versions does this documentation cover?
 
-This documentation is for EfCore.TestSupport version 5 or above, **which only works for EF Core 5.1 and above**. 
+Since the release of EF Core 5 I couldn't differentiate between EF Core version using netstandard, so from EF Core 5 onward the first number in the version number of this library defines what version of EF Core it works for. So
 
+- [EfCore.TestSupport, version 5.?.?](https://www.nuget.org/packages/EfCore.TestSupport/) works with EF Core 5
+- [EfCore.TestSupport, version 3.2.0](https://www.nuget.org/packages/EfCore.TestSupport/3.2.0) works with EF Core 2.1, 3.0, and 3.1
+
+This documentation is for EfCore.TestSupport version 5 or above, **which only works for EF Core 5.0.1 and above**. 
 
 *NOTE: If you are looking for the EfSchemaCompare feature, it now has its own [EfCore.SchemaCompare](https://github.com/JonPSmith/EfCore.SchemaCompare) project/NuGet package.*
 
