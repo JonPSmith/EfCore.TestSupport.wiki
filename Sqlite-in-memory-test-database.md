@@ -10,7 +10,7 @@ But if you can use SQLite in-memory databases fr unit testing, then you get thes
 
 1. The database schema is always up to date.
 2. The database is empty, which is a good starting point for a unit test.
-3. Running your unit test in parallel works because each database is held locally in each test.
+3. Running your unit tests in parallel works because each database is held locally in each test.
 4. Your unit tests will run successfully in the Test part of a DevOps pipeline without any other settings.
 5. Your unit tests are faster.
 
