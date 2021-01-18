@@ -25,12 +25,13 @@ public void TestSqliteOk()
     //SETUP
     var options = SqliteInMemory.CreateOptions<EfCoreContext>(); 
     using var context = new EfCoreContext(options))
-    {
-        context.Database.EnsureCreated();
-        //... rest of unit test goes here
+    
+    context.Database.EnsureCreated();
+
+    //... rest of unit test goes here
 ```
 
-## WARING: working with multiple contexts needs more work
+## WARNING: working with multiple context instances
 
 The `SqliteInMemory.CreateOptions<MyDbContext>()` method returns a class that implements `DbContextOptions<MyDbContext>` needed by the database, but now also implements `IDisposable`. This is done to dispose SQLite's connection (which contains the in-memory data) when the context is disposed. (I didn't do that in the version 3.2.0, and I should have because the database should be disposed at the end.)
 
