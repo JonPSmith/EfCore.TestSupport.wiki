@@ -6,7 +6,7 @@ The library has two methods that will create options to provide an SQL Server da
 
 ## The `CreateUniqueClassOptions()` extension method
 
-This returns a SQL Server options with the connection string from the `appsettings.json` file but the name of the database now has the type name of the object (which should be `this`) as a suffix. See test code below
+This returns a SQL Server options with the connection string from the `appsettings.json` file (see [this docs page](https://github.com/JonPSmith/EfCore.TestSupport/wiki/Creating-connection-strings) about this file)  but the name of the database now has the type name of the object (which should be `this`) as a suffix. See test code below
 
 ```c#
 [Fact]
