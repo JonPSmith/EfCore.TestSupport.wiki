@@ -48,7 +48,7 @@ NOTE: The `EnsureClean` method has a parameter boolean parameter called `setUpSc
 
 ## Deleting all the unit tests for one project
 
-In a project you are likely to create a LOT of databases, and its a bit of a pain to delete them all. I have therefore created a static method called `DeleteAllUnitTestDatabases` which will delete all the databases starting with the `appsettings.json` file's `UnitTestConnection` connection string's database name (see [Creating connection strings](#)).
+In a project you are likely to create a LOT of databases, and its a bit of a pain to delete them all. I have therefore created a static method called `DeleteAllUnitTestDatabases` which will delete all the databases starting with the `appsettings.json` file's `UnitTestConnection` connection string's database name (see [Creating connection strings](https://github.com/JonPSmith/EfCore.TestSupport/wiki/Creating-connection-strings)).
 
 So, if your `UnitTestConnection` connection contains the 
 
