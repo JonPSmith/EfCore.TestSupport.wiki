@@ -40,6 +40,8 @@ The `LogTo` method has LOTS of options, allowing to to filter by
 - Adding your own filter func: The signature is `Func<EventId, LogLevel, bool>`.
 - Change the format of log output: for instance the DefaultWithUtcTime option will add a header containing various information and the time in UTC that the log was created.
 
+*NOTE: Read the [EF Core docs on filtering](https://docs.microsoft.com/en-us/ef/core/logging-events-diagnostics/simple-logging#filtering) which gives you a more detailed information on the filter types.*
+
 To handle all of these I created a `LogToOptions` class where you could set the `logTo` options. At the same time I changed some of the default settings and added a feature I use a lot. The changes are:
 
 - I changed ehe default `LogLevel` to `Information` (I only really find debug logs useful if I am trying to find a bug).
