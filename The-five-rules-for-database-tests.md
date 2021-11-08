@@ -28,11 +28,13 @@ There are two ways to implement rule 2 and 3:
 - Call EF Core `EnsuredDeleted` method and then call `EnsuredCreated` - see the test `TestEnsureDeletedEnsureCreatedOk` in the [TestSqlServerHelpers test class](https://github.com/JonPSmith/EfCore.TestSupport/blob/master/Test/UnitTests/TestDataLayer/TestSqlServerHelpers.cs).
 - For SQL Server and PostgreSQL the `EnsuredDeleted` + `EnsuredCreated` approach is a bit slow. Therefore EfCore.TestSupport has a method called `EnsureClean` which is quicker - see the test `TestSqlDatabaseEnsureCleanOk` in the [TestSqlServerHelpers test class](https://github.com/JonPSmith/EfCore.TestSupport/blob/master/Test/UnitTests/TestDataLayer/TestSqlServerHelpers.cs).
 
-_NOTE: SqliteInMemory databases are empty by default and `EnsuredCreated` will set up the correct schema.
+_NOTE: SqliteInMemory databases are empty by default and `EnsuredCreated` will set up the correct schema._
 
 ## 4. You must make sure your database test match your real-world usage
 
-By default EF Core will _track_ all the entities that were read or written to the database. But in a database test you might add some data to the database in the SETUP stage and if you don't do anything it can effect the ATTEMPT stage, and possibly the VERIFY stage. There are a few ways to fix this, but adding the following line of code `context.ChangeTracker.Clear()` at the end of the SETUP and ATTEMPT stage will stop this issue.
+By default EF Core will _track_ all the entities that were read or written to the database. That's perfect for your application, but can hide errors in the database code you are testing. For instance you might write some data into the database in the SETUP, but that tracked data can cover over problems in your ATTEMPT, e.g. in SETUP you write a `Book` class with collection of `Review` classes. In the ATTEMPT stage you that `Book` and you forget the `.Include(book => book.Reviews)`. Because of the tracked entities the `Book` will have the `Reviews` collection filled, when in real use the `Reviews` collection wouldn't be filled.
+
+There are a few ways to fix this, but adding the following line of code `context.ChangeTracker.Clear()` at the end of the SETUP and ATTEMPT stage will stop this issue.
 
 _NOTE: See [this section](https://www.thereformedprogrammer.net/new-features-for-unit-testing-your-entity-framework-core-5-code/#how-to-make-sure-your-ef-core-accesses-match-the-real-world-usage) in the "Changes in EfCore.TestSupport 5" article for a deeper explanation._  
 
