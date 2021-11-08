@@ -12,6 +12,7 @@
 * Using appsettings.json for testing
    * [[Accessing the appsettings.json file]]
    * [[Creating connection strings]]
+* [[Using SQLite in-memory test databases]]
 * [Home - summary](https://github.com/JonPSmith/EfCore.TestSupport/wiki)
 * [Sqlite in-mem database](https://github.com/JonPSmith/EfCore.TestSupport/wiki/Sqlite-in-memory-test-database)
 * [Using appsettings.json](https://github.com/JonPSmith/EfCore.TestSupport/wiki/Using-appsettings.json-file-in-unit-tests)
