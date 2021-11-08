@@ -1,6 +1,7 @@
 #### Articles/Videos
 * [Changes in EfCore.TestSupport 5](https://www.thereformedprogrammer.net/new-features-for-unit-testing-your-entity-framework-core-5-code/)
 * [Testing with production data](https://www.thereformedprogrammer.net/getting-better-data-for-unit-testing-your-ef-core-applications/)
+* [Using an in-memory database](https://www.thereformedprogrammer.net/using-in-memory-databases-for-unit-testing-ef-core-applications/)
 
 #### Concepts
 * [[The five rules for database tests]]
