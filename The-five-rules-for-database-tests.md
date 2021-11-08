@@ -1,0 +1,45 @@
+Any [xUnit](https://xunit.net/) test is usually broken up into three stages
+
+1. SETUP (also known _Arrange_) where to set up the environment read for the test
+2. ATTEMPT (also known as _Act_) where you run the code you want to test
+3. VERIFY (also known as _Assert_) where you check the result for the code under test is what you expect it to be
+
+Tests that include a database follows the same format, but there are some extra rules you need to follow. This page talks about the these extra rules and links to methods in EF Core or EfCore.TestSupport that solve these problems.
+
+## 1. You need a unique database within a test class
+
+By default, xUnit will run each class containing tests in parallel, but every test method in a test class is run serially. If you used the same database for all of your test, then its likely that many tests will be accessing / changing the database at the same time, which will make it impossible to check that the test works! There are two solutions:
+
+- Use an in-memory database, `SqliteInMemory.CreateOptions<TContext>` - see [[???]]
+- Use one of EfCore.TestSupport's methods that returns a database name that contains the class type name on the end. This means the test class has database that is unique to its test class. See
+   - SQL Server see [[???]]
+   - PostgreSQL see [[???]]
+   - Cosmos DB see [[???]]
+
+## 2. You need an empty database at the start of each test AND 3, the database schema matches the current EF Core Model
+
+I have combined rules 2 and 3 because they are fixed by the same EfCore.TestSupport features, but here are the reasons:
+
+- Rule 2 is there because it much harder to write tests that don't care what the database contains. EF Core and EfCore.TestSupport provides ways to clear out all the rows in your tables (and more).
+- Rule 3 is there because if you change any of your entity classes or the EF Core configuration, then the current database schema (e.g. tables, views, function etc) will be out of date and most likely not work with your new . EF Core and EfCore.TestSupport provides wasy to delete the current schema and recreated the schema using EF Core's current Model of the database. 
+
+There are two ways to implement rule 2 and 3:
+
+- Call EF Core `EnsuredDeleted` method and then call `EnsuredCreated` - see the test `TestEnsureDeletedEnsureCreatedOk` in the [TestSqlServerHelpers test class](https://github.com/JonPSmith/EfCore.TestSupport/blob/master/Test/UnitTests/TestDataLayer/TestSqlServerHelpers.cs).
+- For SQL Server and PostgreSQL the `EnsuredDeleted` + `EnsuredCreated` approach is a bit slow. Therefore EfCore.TestSupport has a method called `EnsureClean` which is quicker - see the test `TestSqlDatabaseEnsureCleanOk` in the [TestSqlServerHelpers test class](https://github.com/JonPSmith/EfCore.TestSupport/blob/master/Test/UnitTests/TestDataLayer/TestSqlServerHelpers.cs).
+
+_NOTE: SqliteInMemory databases are empty by default and `EnsuredCreated` will set up the correct schema.
+
+## 4. You must make sure your database test match your real-world usage
+
+By default EF Core will _track_ all the entities that were read or written to the database. But in a database test you might add some data to the database in the SETUP stage and if you don't do anything it can effect the ATTEMPT stage, and possibly the VERIFY stage. There are a few ways to fix this, but adding the following line of code `context.ChangeTracker.Clear()` at the end of the SETUP and ATTEMPT stage will stop this issue.
+
+_NOTE: See [this section](https://www.thereformedprogrammer.net/new-features-for-unit-testing-your-entity-framework-core-5-code/#how-to-make-sure-your-ef-core-accesses-match-the-real-world-usage) in the "Changes in EfCore.TestSupport 5" article for a deeper explanation._  
+
+## 5. Your DbContext needs a constructor taking in `DbContextOptions<YourDbContext>` 
+
+You need a way to provide the database options to your DbContext. This is done via a constructor in your DbContext which has a `DbContextOptions<YourDbContext> options` parameter, which is normal for ASP.NET Core - see [this example](https://github.com/JonPSmith/EfCore.TestSupport/blob/master/DataLayer/BookApp/EfCode/BookContext.cs). 
+
+If you are using the `OnConfiguring` approach you need add `if (!optionsBuilder.IsConfigured)` into your `OnConfiguring` method - see [this example](https://github.com/JonPSmith/EfCoreinAction-SecondEdition/blob/Part3/Test/Chapter17Listings/DbContextOnConfiguring.cs)
+
+
