@@ -1,3 +1,11 @@
+#### Articles/Videos
+* [Three ways to test(https://www.thereformedprogrammer.net/new-features-for-unit-testing-your-entity-framework-core-5-code/)
+* [Test with production data](https://www.thereformedprogrammer.net/getting-better-data-for-unit-testing-your-ef-core-applications/)
+
+#### Concepts
+
+
+
 #### Current documentation
 * [Home - summary](https://github.com/JonPSmith/EfCore.TestSupport/wiki)
 * [Sqlite in-mem database](https://github.com/JonPSmith/EfCore.TestSupport/wiki/Sqlite-in-memory-test-database)
