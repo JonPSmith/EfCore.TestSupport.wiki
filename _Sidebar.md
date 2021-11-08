@@ -9,7 +9,7 @@
 
 #### Documentation
 
-* Connection strings and appsettings.json
+* Using appsettings.json for testing
    * [[Accessing the appsettings.json file]]
    * [[Creating connection strings]]
 * [Home - summary](https://github.com/JonPSmith/EfCore.TestSupport/wiki)
