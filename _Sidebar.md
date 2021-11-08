@@ -7,7 +7,10 @@
 * [[The five rules for database tests]]
 
 
-#### Current documentation
+#### Documentation
+
+* Accessing appsettings.json
+   * ???
 * [Home - summary](https://github.com/JonPSmith/EfCore.TestSupport/wiki)
 * [Sqlite in-mem database](https://github.com/JonPSmith/EfCore.TestSupport/wiki/Sqlite-in-memory-test-database)
 * [Using appsettings.json](https://github.com/JonPSmith/EfCore.TestSupport/wiki/Using-appsettings.json-file-in-unit-tests)
