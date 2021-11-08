@@ -1,18 +1,16 @@
-
-
-## Should I use SQLite in-memory database or a database like my  production system?
-
-You can use SQLite in-memory databases for unit testing your EF Core code, even if your production database is of a different type, say SQL Servers. BUT(!) if your production database isn't using a SQLite database, then you can have problems, mainly around SQL commands and some types such as `decimal`.  So, if in doubt, always test using the same database type as your production system uses.
-
-*NOTE: I give a lot more information on how to decide if you can use a SQLite in-memory database in chapter 17 of my book, [Entity Framework Core in Action, second edition](https://bit.ly/EfCoreBookEd2).*
-
-But if you can use SQLite in-memory databases fr unit testing, then you get these features:
+SQLite has an in-memory mode that makes using  SQLite in-memory databases easy to use. The positives are:
 
 1. The database schema is always up to date.
 2. The database is empty, which is a good starting point for a unit test.
 3. Running your unit tests in parallel works because each database is held locally in each test.
 4. Your unit tests will run successfully in the Test part of a DevOps pipeline without any other settings.
 5. Your unit tests are faster.
+
+## Should I use SQLite in-memory database or a database like my  production system?
+
+You can use SQLite in-memory databases for unit testing your EF Core code, even if your production database is of a different type, say SQL Servers. BUT(!) if your production database isn't using a SQLite database, then you can have problems, mainly around SQL commands and some types such as `decimal`.  So, if in doubt, always test using the same database type as your production system uses.
+
+*NOTE: I give a lot more information on how to decide if you can use a SQLite in-memory database in chapter 17 of my book, [Entity Framework Core in Action, second edition](https://bit.ly/EfCoreBookEd2).*
 
 ## How to create options for SQLite in-memory database
 
