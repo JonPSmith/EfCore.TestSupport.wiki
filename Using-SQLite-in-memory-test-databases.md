@@ -1,4 +1,4 @@
-# Helpers to create an in-memory Sqlite database
+
 
 ## Should I use SQLite in-memory database or a database like my  production system?
 
