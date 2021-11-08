@@ -1,13 +1,10 @@
-## Using appsettings.json file in unit tests
-
-It is sometimes useful to have somewhere you can put variable data for use in your unit tests.
-I have a small static class called [`AppSettings`](https://github.com/JonPSmith/EfCore.TestSupport/blob/master/TestSupport/Helpers/AppSettings.cs)
+It is sometimes useful to have somewhere you can put variable data for use in your unit tests. EfCore.TestSupport has a small static class called [`AppSettings`](https://github.com/JonPSmith/EfCore.TestSupport/blob/master/TestSupport/Helpers/AppSettings.cs)
 which mainly contains connection strings, but you can use it for other data as well.
-It works in the same way as the ASP.NET Core appsettings.json file (I use the same code).
+It works in the same way as the ASP.NET Core appsettings.json file (EfCore.TestSupport uses the same code).
 
 *NOTE: the appsettings.json file is optional, but the [Creating connections strings](https://github.com/JonPSmith/EfCore.TestSupport/wiki/3b.-Creating-connection-strings) feature relies on it.* 
 
-### The `AppSettings.GetConfiguration()` methods
+## The `AppSettings.GetConfiguration()` methods
 
 The method `AppSettings.GetConfiguration()` will get the configuration file using the ASP.NET Core code.
 You can place any setting for your unit tests. There are two variants:
@@ -32,7 +29,7 @@ var connectionString = mainConfig.GetConnectionString("DefaultConnection");
 for an example of the `appsettings.json` file.  
 [Click here](https://github.com/JonPSmith/EfCore.TestSupport/blob/master/Test/UnitTests/TestSupport/TestAppSettings.cs) for examples of the different usages.
 
-### Reading connection strings
+## Reading connection strings
 
 If you just want to read a connection string from the appsettings.json file then you can use the 
 `GetConnectionString` method, with the name of the connection string you want as the other parameter.
