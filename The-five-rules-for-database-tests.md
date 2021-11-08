@@ -8,7 +8,7 @@ Tests that include a database follows the same format, but there are some extra 
 
 ## 1. You need a unique database within a test class
 
-By default, xUnit will run each class containing tests in parallel, but every test method in a test class is run serially. If you used the same database for all of your test, then its likely that many tests will be accessing / changing the database at the same time, which will make it impossible to check that the test works! There are two solutions:
+By default, xUnit will run each class containing tests in parallel, and every test method in a test class is then run in series. If you used the same database for all of your test, then its likely that many tests will be accessing / changing the database at the same time, which will make it impossible to check that the test works! There are two solutions:
 
 - Use an in-memory database, `SqliteInMemory.CreateOptions<TContext>` - see [[???]]
 - Use one of EfCore.TestSupport's methods that returns a database name that contains the class type name on the end. This means the test class has database that is unique to its test class. See
@@ -42,6 +42,6 @@ _NOTE: See [this section](https://www.thereformedprogrammer.net/new-features-for
 
 You need a way to provide the database options to your DbContext. This is done via a constructor in your DbContext which has a `DbContextOptions<YourDbContext> options` parameter, which is normal for ASP.NET Core - see [this example](https://github.com/JonPSmith/EfCore.TestSupport/blob/master/DataLayer/BookApp/EfCode/BookContext.cs). 
 
-If you are using the `OnConfiguring` approach you need add `if (!optionsBuilder.IsConfigured)` into your `OnConfiguring` method - see [this example](https://github.com/JonPSmith/EfCoreinAction-SecondEdition/blob/Part3/Test/Chapter17Listings/DbContextOnConfiguring.cs)
+If you are using the `OnConfiguring` approach you need add `if (!optionsBuilder.IsConfigured)` into your `OnConfiguring` method - see [this example](https://github.com/JonPSmith/EfCoreinAction-SecondEdition/blob/Part3/Test/Chapter17Listings/DbContextOnConfiguring.cs).
 
 
