@@ -65,6 +65,17 @@ public void TestSqlServerUniqueMethodOk()
 
 *NOTE: You shouldn't really need the `CreateUniqueMethodOptions<T>` method, as xUnit runs the methods inside a test class serially, so `CreateUniqueClassOptions<T>` should be enough to avoid parallel unit tests accessing the same database.*
 
+## Obtaining EF Core logging data 
+
+Its often useful to see what EF Core is doing when something isn't working properly. The `CreateUniqueMethodOptionsWithLogTo<T> method returns the logs. Below is a simple version that captures the logs into a list, but more complex options are possible - see [[Tools for capturing EF Core logging]] for more details.
+
+```c#
+var logs = new List<string>();
+var options = this.CreateUniqueMethodOptionsWithLogTo<BookContext>(log => logs.Add(log));
+using var context = new BookContext(options);
+//... rest of test left out
+```
+
 ## How to get an empty database with the correct schema
 
 There are two ways to create an empty database with the correct schema. The obvious one is to call `EnsureDeleted`, followed by `EnsureCreated`. This is an excellent approach, but there is another approach that is quicker.
@@ -79,14 +90,3 @@ context.Database.EnsureClean();
 ```
 
 _NOTE: `EnsureDeleted` + `EnsureCreated` is much faster since EF Core 5 due to a change in the Microsoft.Data.SqlClient library, but `EnsureClean` is maybe twice as fast as `EnsureDeleted` + `EnsureCreated`._
-
-## Obtaining EF Core logging data 
-
-Its often useful to see what EF Core is doing when something isn't working properly. The `CreateUniqueMethodOptionsWithLogTo<T> method returns the logs. Below is a simple version that captures the logs into a list, but more complex options are possible - see [[Tools for capturing EF Core logging]] for more details.
-
-```c#
-var logs = new List<string>();
-var options = this.CreateUniqueMethodOptionsWithLogTo<BookContext>(log => logs.Add(log));
-using var context = new BookContext(options);
-//... rest of test left out
-```
