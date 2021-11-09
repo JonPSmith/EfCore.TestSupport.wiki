@@ -1,16 +1,10 @@
-Any [xUnit](https://xunit.net/) test is usually broken up into three stages
-
-1. SETUP (also known _Arrange_) where to set up the environment read for the test
-2. ATTEMPT (also known as _Act_) where you run the code you want to test
-3. VERIFY (also known as _Assert_) where you check the result for the code under test is what you expect it to be
-
-Tests that include a database follows the same format, but there are some extra rules you need to follow. This page talks about the these extra rules and links to methods in EF Core or EfCore.TestSupport that solve these problems.
+There are some rules to follow when when accessing a database via EF Core in [xUnit](https://xunit.net/) test. This page explains each rule and how EF Core or EfCore.TestSupport can allow you to follow the five rules.
 
 ## 1. You need a unique database within a test class
 
-By default, xUnit will run each class containing tests in parallel, and every test method in a test class is then run in series. If you used the same database for all of your test, then its likely that many tests will be accessing / changing the database at the same time, which will make it impossible to check that the test works! There are two solutions:
+By default, xUnit will run each class containing tests in parallel, and every test method in a test class is then run in series. That means if you used the same database for all of your test, then many tests will be accessing / changing the database at the same time, which will make it impossible to check that the test works! There are two solutions:
 
-- Use an in-memory database, `SqliteInMemory.CreateOptions<TContext>` - see [[???]]
+- Use an in-memory database, `SqliteInMemory.CreateOptions<TContext>` - see [[Using SQLite in-memory test databases]]
 - Use one of EfCore.TestSupport's methods that returns a database name that contains the class type name on the end. This means the test class has database that is unique to its test class. See
    - SQL Server see [[???]]
    - PostgreSQL see [[???]]
