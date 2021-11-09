@@ -61,7 +61,14 @@ public void TestSqlServerUniqueMethodOk()
 
 *NOTE: You shouldn't really need the `CreateUniqueMethodOptions<T>` method, as xUnit runs the methods inside a test class serially, so `CreateUniqueClassOptions<T>` should be enough to avoid parallel unit tests accessing the same database.*
 
-## ...WithLogTo
+## Obtaining EF Core logging data 
 
-There are variations of these methods that include logging output - see [Tools for capturing EF Core logging](https://github.com/JonPSmith/EfCore.TestSupport/wiki/Tools-for-capturing-EF-Core-logging) for more info.
+Its often useful to see what EF Core is doing when something isn't working properly. The `CreateUniqueMethodCosmosDbEmulatorWithLogTo<T> method returns the logs. Below is a simple version that captures the logs into a list, but more complex options are possible - see [[Tools for capturing EF Core logging]] for more details.
+
+```c#
+var logs = new List<string>();
+var options = this.CreateUniqueMethodCosmosDbEmulatorWithLogTo<BookContext>(log => logs.Add(log));
+using var context = new BookContext(options);
+//... rest of test left out
+```
 
