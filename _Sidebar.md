@@ -8,7 +8,7 @@
 * Using appsettings.json for testing
    * [[Accessing the appsettings.json file]]
    * [[Creating connection strings]]
-* [[Rules for tests using EF Core]]
+* [Intro to using EF Core in tests](https://github.com/JonPSmith/EfCore.TestSupport/wiki/Rules-for-tests-using-EF-Core)
    * [[Using SQLite in-memory databases]]
    * [[Using SQL Server databases]]
    * [[Using Cosmos DB databases]]
