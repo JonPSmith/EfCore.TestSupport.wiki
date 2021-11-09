@@ -1,9 +1,9 @@
-SQLite has an in-memory mode that makes using  SQLite in-memory databases easy to use. The positives are:
+SQLite has an in-memory mode that makes using  SQLite in-memory databases easy to use. The positives are that an in-memory database obeys the [5 rules for EF Core tests](https://github.com/JonPSmith/EfCore.TestSupport/wiki/Rules-for-tests-using-EF-Core) plus some extra . 
 
-1. The database schema is always up to date.
-2. The database is empty, which is a good starting point for a unit test.
-3. Running your unit tests in parallel works because each database is held locally in each test.
-4. Your unit tests will run successfully in the Test part of a DevOps pipeline without any other settings.
+1. Rule 1 - The database is unique, not only to the test class but to the test method.
+2. Rule 2 - The database is empty, which is a good starting point for a unit test.
+3. Rule 3 - Because you create a new database every time, it matches the current EF Core's Model.
+4. Your unit tests will run successfully in the Test part of a DevOps pipeline without needing a database.
 5. Your unit tests are faster.
 
 ## Should I use SQLite in-memory database or a database like my  production system?
