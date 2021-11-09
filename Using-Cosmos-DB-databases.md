@@ -28,6 +28,8 @@ public async Task TestAddCosmosBookWithReviewsOk()
 }
 ```
 
+_NOTE: Cosmos DB only provides async methods to access its database so you must use EF Core async methods, otherwise you may have some problems - see [EF Core Cosmos DB limitations](https://docs.microsoft.com/en-us/ef/core/providers/cosmos/limitations#azure-cosmos-db-sdk-limitations).
+
 ## Ability to add extra options to the `DbContextOptionsBuilder<T>`
 
 All the previous extension methods have an optional parameter that allows you to set extra options at the `DbContextOptionsBuilder<T>` level. Below is part of the unit tests showing how to add/override options.
@@ -72,3 +74,14 @@ using var context = new BookContext(options);
 //... rest of test left out
 ```
 
+## How to get an empty database with the correct schema
+
+Cosmos DB database are quick to create / delete because they don't have relationships etc., so best way (and only way) is to call `EnsureDeletedAsync` followed by `EnsureCreatedAsync` - see the code below
+
+
+```c#
+var options = this.CreateUniqueClassCosmosDbEmulator<CosmosDbContext>();
+using var context = new CosmosDbContext(options);
+await context.Database.EnsureDeletedAsync();
+await context.Database.EnsureCreatedAsync();
+```
