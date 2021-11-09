@@ -4,7 +4,7 @@ There are some rules to follow when when accessing a database via EF Core in [xU
 
 By default, xUnit will run each class containing tests in parallel, and every test method in a test class is then run in series. That means if you used the same database for all of your test, then many tests will be accessing / changing the database at the same time, which will make it impossible to check that the test works! There are two solutions:
 
-- Use an in-memory database, `SqliteInMemory.CreateOptions<TContext>` - see [[Using SQLite in-memory test databases]]
+- Use an in-memory database, `SqliteInMemory.CreateOptions<TContext>` - see [[Using SQLite in-memory databases]]
 - Use one of EfCore.TestSupport's methods that returns a database name that contains the class type name on the end. This means the test class has database that is unique to its test class. See
    - SQL Server see [[???]]
    - PostgreSQL see [[???]]
@@ -25,6 +25,8 @@ There are two ways to implement rule 2 and 3:
 _NOTE: SqliteInMemory databases are empty by default and `EnsuredCreated` will set up the correct schema._
 
 ## 4. You must make sure your database test match your real-world usage
+
+A automatic test 
 
 By default EF Core will _track_ all the entities that were read or written to the database. That's perfect for your application, but can hide errors in the database code you are testing. For instance you might write some data into the database in the SETUP, but that tracked data can cover over problems in your ATTEMPT, e.g. in SETUP you write a `Book` class with collection of `Review` classes. In the ATTEMPT stage you that `Book` and you forget the `.Include(book => book.Reviews)`. Because of the tracked entities the `Book` will have the `Reviews` collection filled, when in real use the `Reviews` collection wouldn't be filled.
 
