@@ -94,6 +94,5 @@ This takes 4 seconds, which is significantly faster than  `EnsureDeleted` + `Ens
 
 NOTE: The `EnsureClean` method has a parameter boolean parameter called `setUpSchema` that defaults to true. If you set this to false then it doesn't call the `EnsureClean` method, which allows you to use another way to set the database schema, such as via a migration.
 
-
-????????????????????????????? More to come ????????????????????????????????
+**WARNING**: The `EnsureClean` method doesn't delete the default named EF Core migration table, so if you want to call `EnsureClean(false)` followed by `context.Database.Migrate()`, then you must set a different migration table name - see the [TestEnsureCleanApplyMigrationOk test method](https://github.com/JonPSmith/EfCore.TestSupport/blob/master/Test/UnitTests/TestDataLayer/TestPostgreSqlHelpers.cs) for an example of using a different migration table name.
 
