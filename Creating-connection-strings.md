@@ -19,8 +19,11 @@ The `UnitTestConnection` connection string is for SQL Server databases and the `
 
 The database name in either connection string must end with `Test`. That is a safety feature
 
-1. A connection string with the name `UnitTestConnection`
-2. The name of the database in that connection string must end with `Test`. That is a safety feature if you want to delete all the test databases - see [[Delete all test databases]]
+1. A connection string 
+   * SQL Server is called `UnitTestConnection`
+   * PostgreSQL is called `PostgreSqlConnection`
+2. The name of the database in that connection string must end with `Test`. That is a safety feature if you want to delete all the test databases - see [[Delete all test databases]].
+3. I recommend the start of the database name is the name of your application, so that its unique and the databases are easy to find.
 
 ## SQL Server `GetUniqueDatabaseConnectionString()` extension method
 
