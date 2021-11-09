@@ -10,6 +10,8 @@ By default, xUnit will run each class containing tests in parallel, and every te
    - PostgreSQL see [[???]]
    - Cosmos DB see [[???]]
 
+_NOTE: The SQL Server and PostgreSQL relies on a base connection string placed in an appsettings.json file in your xUnit test project - see [[Creating connection strings]] for more information._
+
 ## 2. You need an empty database at the start of each test AND 3, the database schema matches the current EF Core Model
 
 I have combined rules 2 and 3 because they are fixed by the same EfCore.TestSupport features, but here are the reasons:
