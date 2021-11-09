@@ -11,12 +11,11 @@
 * [Intro to using EF Core in tests](https://github.com/JonPSmith/EfCore.TestSupport/wiki/Rules-for-tests-using-EF-Core)
    * [[Using SQLite in-memory databases]]
    * [[Using SQL Server databases]]
+       * [[Run SQL Server script]]
    * [[Using Cosmos DB databases]]
    * [[Tools for capturing EF Core logging]]
    * [[Delete all test databases]]
 * [Save/load file helper](https://github.com/JonPSmith/EfCore.TestSupport/wiki/Test-Data-tools)
-* [Run SQL Script extension](https://github.com/JonPSmith/EfCore.TestSupport/wiki/Run-SQL-Script)
-* [Capture EF Core logging](https://github.com/JonPSmith/EfCore.TestSupport/wiki/Tools-for-capturing-EF-Core-logging)
 * [[xUnit Fluent Validations]]
 
 #### EfCore.TestSupport, version 3.2.0
