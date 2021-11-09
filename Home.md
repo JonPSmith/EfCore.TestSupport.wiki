@@ -24,6 +24,7 @@ The various groups of methods are listed below (**see sidebar for links**):
    * SQL Server databases
    * Cosmos DB emulator databases
    * Add EF Core logging to any of the database types 
+* Seed from Production feature
 * Various tools for getting test data, or file paths to test data
 * A tool for applying a SQL script file to a EF Core database
 * xUnit Fluent Validations.
