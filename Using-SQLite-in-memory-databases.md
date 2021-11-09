@@ -57,8 +57,18 @@ using var context = new BookContext(options);
 //... rest of test left out
 ```
 
+## How to get an empty database with the correct schema
 
-## WARNING: working with multiple context instances
+Because an SQLIte in-memory database is created within the test method the best way (only way) is to call EF Core's `EnsureCreated` method as shown below.
+
+```c#
+using var options = SqliteInMemory.CreateOptions<BookContext>();
+using var context = new BookContext(options);
+
+context.Database.EnsureCreated();
+```
+
+## Working with multiple context instances - WARNING!
 
 Rule 4, says you must make sure your database test match your real-world usage. This means you need to you have to find a way to stop EF Core from tracking entities across the the three stages of a test, i.e. SETUP, ATTEMPT, and VERIFY. The classic way to do this is to have a using block e.g., `using (var context = new BookContext(options)) {...}` for each stage. This doesn't work so well with a SQLite in-memory database since version 5.0.0 of this library. This section shows how to get around this iss
 
