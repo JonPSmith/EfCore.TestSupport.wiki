@@ -46,6 +46,18 @@ using (var context = new BookContext(options))
 }
 ```
 
+## Obtaining EF Core logging data 
+
+Its often useful to see what EF Core is doing when something isn't working properly. The `SqliteInMemory.CreateOptionsWithLogTo<T> method returns the logs. Below is a simple version that captures the logs into a list, but more complex options are possible - see [[Tools for capturing EF Core logging]] for more details.
+
+```c#
+var logs = new List<string>();
+var options = SqliteInMemory.CreateOptionsWithLogTo<BookContext>(log => logs.Add(log));
+using var context = new BookContext(options);
+//... rest of test left out
+```
+
+
 ## WARNING: working with multiple context instances
 
 Rule 4, says you must make sure your database test match your real-world usage. This means you need to you have to find a way to stop EF Core from tracking entities across the the three stages of a test, i.e. SETUP, ATTEMPT, and VERIFY. The classic way to do this is to have a using block e.g., `using (var context = new BookContext(options)) {...}` for each stage. This doesn't work so well with a SQLite in-memory database since version 5.0.0 of this library. This section shows how to get around this iss
@@ -171,7 +183,3 @@ public void TestSqliteThreeInstancesOk()
 ```
 
 *NOTE the call to `options.TurnOnDispose();` before the last application DbContext.*
-
-## ...WithLogTo
-
-There are variations of these methods that include logging output - see [Tools for capturing EF Core logging](https://github.com/JonPSmith/EfCore.TestSupport/wiki/Tools-for-capturing-EF-Core-logging) for more info.
