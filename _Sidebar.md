@@ -13,7 +13,7 @@
    * [[Using SQL Server databases]]
    * [[Using Cosmos DB databases]]
    * [[Tools for capturing EF Core logging]]
-   * [How to reset database](https://github.com/JonPSmith/EfCore.TestSupport/wiki/Ways-to-make-sure-your-database-has-an-up-to-date-schema-and-is-empty)
+   * [[Delete all test databases]]
 * [Save/load file helper](https://github.com/JonPSmith/EfCore.TestSupport/wiki/Test-Data-tools)
 * [Run SQL Script extension](https://github.com/JonPSmith/EfCore.TestSupport/wiki/Run-SQL-Script)
 * [Capture EF Core logging](https://github.com/JonPSmith/EfCore.TestSupport/wiki/Tools-for-capturing-EF-Core-logging)
