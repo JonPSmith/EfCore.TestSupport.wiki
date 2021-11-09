@@ -6,9 +6,9 @@ By default, xUnit will run each class containing tests in parallel, and every te
 
 - Use an in-memory database, `SqliteInMemory.CreateOptions<TContext>` - see [[Using SQLite in-memory databases]]
 - Use one of EfCore.TestSupport's methods that returns a database name that contains the class type name on the end. This means the test class has database that is unique to its test class. See
-   - SQL Server see [[???]]
-   - PostgreSQL see [[???]]
-   - Cosmos DB see [[???]]
+   - SQL Server see [[Using SQL Server databases]]
+   - PostgreSQL see [[Using PostgreSQL databases]]
+   - Cosmos DB see [[Using Cosmos DB databases]]
 
 _NOTE: The SQL Server and PostgreSQL relies on a base connection string placed in an appsettings.json file in your xUnit test project - see [[Creating connection strings]] for more information._
 
