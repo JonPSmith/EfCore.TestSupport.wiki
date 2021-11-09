@@ -90,3 +90,9 @@ context.Database.EnsureClean();
 ```
 
 _NOTE: `EnsureDeleted` + `EnsureCreated` is much faster since EF Core 5 due to a change in the Microsoft.Data.SqlClient library, but `EnsureClean` is maybe twice as fast as `EnsureDeleted` + `EnsureCreated`._
+
+### The `EnsureClean`'s `setUpSchema` parameter
+
+NOTE: The `EnsureClean` method has a parameter boolean parameter called `setUpSchema` that defaults to true. If you set this to false then it doesn't call the `EnsureClean` method, which allows you to use another way to set the database schema.*
+
+**WARNING**: The `EnsureClean` method doesn't delete the default EF Core migration table, so if you want to call `EnsureClean(false)` followed by `context.Database.Migrate()`, then you must set a different migration table name - see [this example](https://github.com/JonPSmith/EfCoreinAction-SecondEdition/blob/Part2/Test/UnitTests/TestDataLayer/Ch09_MultipleDbsOnDatabase.cs) from the associated GitHub repo for my book, [Entity Framework Core in Action, second edition](https://bit.ly/EfCoreBookEd2).
