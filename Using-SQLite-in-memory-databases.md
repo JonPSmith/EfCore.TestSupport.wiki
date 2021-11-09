@@ -29,7 +29,26 @@ public void TestSqliteOk()
     //... rest of unit test goes here
 ```
 
+## Ability to add extra options to the `DbContextOptionsBuilder<T>`
+
+The SQLite in-memory options extension methods have an optional parameter that allows you to set extra options at the `DbContextOptionsBuilder<T>` level. Below is part of the unit tests showing how to add/override options.
+
+```c#
+//... previous code removed to focus on the feature
+var options = SqliteInMemory.CreateOptions<BookContext>(
+    //sets a tracking behavior
+    builder => builder.UseQueryTrackingBehavior(QueryTrackingBehavior.NoTracking)); 
+using (var context = new BookContext(options))
+{
+    //VERIFY
+    var book = context.Books.First();
+    context.Entry(book).State.ShouldEqual(EntityState.Detached);
+}
+```
+
 ## WARNING: working with multiple context instances
+
+Rule 4, says you must make sure your database test match your real-world usage. This means you need to you have to find a way to stop EF Core from tracking entities across the the three stages of a test, i.e. SETUP, ATTEMPT, and VERIFY. The classic way to do this is to have a using block e.g., `using (var context = new BookContext(options)) {...}` for each stage. This doesn't work so well with a SQLite in-memory database since version 5.0.0 of this library. This section shows how to get around this iss
 
 The `SqliteInMemory.CreateOptions<MyDbContext>()` method returns a class that implements `DbContextOptions<MyDbContext>` needed by the database, but now also implements `IDisposable`. This is done to dispose SQLite's connection (which contains the in-memory data) when the context is disposed. (I didn't do that in the version 3.2.0, and I should have because the database should be disposed at the end.)
 
@@ -152,23 +171,6 @@ public void TestSqliteThreeInstancesOk()
 ```
 
 *NOTE the call to `options.TurnOnDispose();` before the last application DbContext.*
-
-## Ability to add extra options to the `DbContextOptionsBuilder<T>`
-
-The SQLite in-memory options extension methods have an optional parameter that allows you to set extra options at the `DbContextOptionsBuilder<T>` level. Below is part of the unit tests showing how to add/override options.
-
-```c#
-//... previous code removed to focus on the feature
-var options = SqliteInMemory.CreateOptions<BookContext>(
-    //sets a tracking behavior
-    builder => builder.UseQueryTrackingBehavior(QueryTrackingBehavior.NoTracking)); 
-using (var context = new BookContext(options))
-{
-    //VERIFY
-    var book = context.Books.First();
-    context.Entry(book).State.ShouldEqual(EntityState.Detached);
-}
-```
 
 ## ...WithLogTo
 
