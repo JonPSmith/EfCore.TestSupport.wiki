@@ -12,7 +12,7 @@
    * [[Using SQLite in-memory databases]]
    * [[Using SQL Server databases]]
    * [[Using Cosmos DB databases]]
-   * [[Add EF Core database logging]]
+   * [[Tools for capturing EF Core logging]]
    * [How to reset database](https://github.com/JonPSmith/EfCore.TestSupport/wiki/Ways-to-make-sure-your-database-has-an-up-to-date-schema-and-is-empty)
 * [Save/load file helper](https://github.com/JonPSmith/EfCore.TestSupport/wiki/Test-Data-tools)
 * [Run SQL Script extension](https://github.com/JonPSmith/EfCore.TestSupport/wiki/Run-SQL-Script)
