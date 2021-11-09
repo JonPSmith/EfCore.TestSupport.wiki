@@ -65,6 +65,20 @@ public void TestSqlServerUniqueMethodOk()
 
 *NOTE: You shouldn't really need the `CreateUniqueMethodOptions<T>` method, as xUnit runs the methods inside a test class serially, so `CreateUniqueClassOptions<T>` should be enough to avoid parallel unit tests accessing the same database.*
 
+## How to get an empty database with the correct schema
+
+There are two ways to create an empty database with the correct schema. The obvious one is to call `EnsureDeleted`, followed by `EnsureCreated`. This is an excellent approach, but there is another approach that is quicker.
+
+This uses a method within EF Core's internal testing code that [Arthur Vickers alerted me to](https://github.com/dotnet/efcore/issues/19635#issuecomment-611006882) called `EnsureClean`. With permission from the EF Core team I have copied this method into this library - see the code below
+
+```c#
+using var options = this.CreateUniqueClassOptions<EfCoreContext>();
+using var context = new BookContext(options);
+
+context.Database.EnsureClean();
+```
+
+_NOTE: `EnsureDeleted` + `EnsureCreated` is much faster since EF Core 5 due to a change in the Microsoft.Data.SqlClient library, but `EnsureClean` is maybe twice as fast as `EnsureDeleted` + `EnsureCreated`._
 
 ## Obtaining EF Core logging data 
 
