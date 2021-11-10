@@ -44,6 +44,6 @@ _NOTE: See [this section](https://www.thereformedprogrammer.net/new-features-for
 
 You need a way to provide the database options to your DbContext. This is done via a constructor in your DbContext which has a `DbContextOptions<YourDbContext> options` parameter, which is normal for ASP.NET Core - see [this example](https://github.com/JonPSmith/EfCore.TestSupport/blob/master/DataLayer/BookApp/EfCode/BookContext.cs). 
 
-If you are using the `OnConfiguring` approach you need add `if (!optionsBuilder.IsConfigured)` into your `OnConfiguring` method - see [this example](https://github.com/JonPSmith/EfCoreinAction-SecondEdition/blob/Part3/Test/Chapter17Listings/DbContextOnConfiguring.cs).
+If you are using the `OnConfiguring` approach you need add `if (!optionsBuilder.IsConfigured)` into your `OnConfiguring` method - see [this example DbContext](https://github.com/JonPSmith/EfCoreinAction-SecondEdition/blob/Part3/Test/Chapter17Listings/DbContextOnConfiguring.cs) which has both a constructor with a `DbContextOptions<YourDbContext> options` parameter AND an `OnConfiguring` method.
 
 
