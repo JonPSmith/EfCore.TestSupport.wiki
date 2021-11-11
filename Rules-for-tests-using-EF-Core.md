@@ -41,7 +41,9 @@ To set up the environment for your test you often add data into the database in 
 
 ## 5. You must make sure your database test match your real-world usage
 
-Rule 4 defined the three stages SETUP, ATTEMPT, and VERIFY, and each stage should be isolated from each other to correctly mimic what would happen in your application. The problem is that EF Core will automatically _track_ all the entities that were read or written to the database across all the three stages which can hide errors in the database code you are testing. For instance you might write some data into the database in the SETUP, but that tracked data can cover over problems in your ATTEMPT, e.g. in SETUP you write a `Book` class with collection of `Review` classes. In the ATTEMPT stage you that `Book` and you forget the `.Include(book => book.Reviews)`. Because of the tracked entities the `Book` will have the `Reviews` collection filled, when in real use the `Reviews` collection wouldn't be filled.
+The last rule defined the three stages SETUP, ATTEMPT, and VERIFY, and this rule says that each stage should be isolated from each other to correctly mimic what would happen in your application. That isn't as simple as you might think because of a feature of EF Core.
+
+The problem is that EF Core will automatically _track_ all the entities that were read or written to the database across all the three stages which can hide errors in the database code you are testing. For instance you might write some data into the database in the SETUP, but that tracked data can cover over problems in your ATTEMPT, e.g. in SETUP you write a `Book` class with collection of `Review` classes. In the ATTEMPT stage you that `Book` and you forget the `.Include(book => book.Reviews)`. Because of the tracked entities the `Book` will have the `Reviews` collection filled, when in real use the `Reviews` collection wouldn't be filled.
 
 There are a few ways to fix this, but adding the following line of code `context.ChangeTracker.Clear()` at the end of the SETUP and ATTEMPT stage will stop this issue. The code below shows this in action.
 
