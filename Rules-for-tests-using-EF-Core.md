@@ -34,10 +34,11 @@ An automatic test is usually broken down into three stages:
 2. ATTEMPT (also known as Act) where you execute some code that you want to test.
 3. VERIFY (also known as Assert) where you check the results for the code you tested are as you expected to be
 
-To set up the environment for your test you often add data into the database in the SETUP stage. 
+To "set up the environment for your test" you often add data into the database in the SETUP stage. My experience is that setting up the database with the right data for a test can quite complex, in fact its often the hardest part of the test to write! Here is how I manage the seeding:
 
-???????????????????????????? More to come ???????????????????????????????
+I normally start by putting the database seed code directly in the SETUP stage, but as soon as I find myself wanting copy that setup code I turn that code into an extension method in your Test project, with a good name. For instance I have a method called `SeedDatabaseFourBooks()` that adds four books, with related data, into the database - see the the last method in the [EfTestData static class](https://github.com/JonPSmith/EfCoreinAction-SecondEdition/blob/master/Test/TestHelpers/EfTestData.cs) I used when writing the 2nd edition of my book. 
 
+The other benefit to creating extension seeding methods is its a) easier to use, b) makes the test easier to understand, and c) easily  to refactor/update the extension method as the application grows. 
 
 ## 5. You must make sure your database test match your real-world usage
 
@@ -47,7 +48,7 @@ The problem is that EF Core will automatically _track_ all the entities that wer
 
 There are a few ways to fix this, but adding the following line of code `context.ChangeTracker.Clear()` at the end of the SETUP and ATTEMPT stage will stop this issue. The code below shows this in action.
 
-``c#
+```c#
 [Fact]
 public void TestBookDbContextAddFourBooksLoadRelationshipsOk()
 {
