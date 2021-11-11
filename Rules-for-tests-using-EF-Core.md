@@ -26,7 +26,7 @@ There are two ways to implement rule 2 and 3:
 
 _NOTE: SqliteInMemory databases are empty by default and `EnsuredCreated` will set up the correct schema._
 
-## 4. You must make sure your database test match your real-world usage
+## 4. Seeding your test database
 
 An automatic test is usually broken down into three stages:
 
@@ -34,13 +34,44 @@ An automatic test is usually broken down into three stages:
 2. ATTEMPT (also known as Act) where you execute some code that you want to test.
 3. VERIFY (also known as Assert) where you check the results for the code you tested are as you expected to be
 
-The problem is that EF Core will automatically _track_ all the entities that were read or written to the database across all the three stages which can hide errors in the database code you are testing. For instance you might write some data into the database in the SETUP, but that tracked data can cover over problems in your ATTEMPT, e.g. in SETUP you write a `Book` class with collection of `Review` classes. In the ATTEMPT stage you that `Book` and you forget the `.Include(book => book.Reviews)`. Because of the tracked entities the `Book` will have the `Reviews` collection filled, when in real use the `Reviews` collection wouldn't be filled.
+To set up the environment for your test you often add data into the database in the SETUP stage. 
 
-There are a few ways to fix this, but adding the following line of code `context.ChangeTracker.Clear()` at the end of the SETUP and ATTEMPT stage will stop this issue.
+???????????????????????????? More to come ???????????????????????????????
+
+
+## 5. You must make sure your database test match your real-world usage
+
+Rule 4 defined the three stages SETUP, ATTEMPT, and VERIFY, and each stage should be isolated from each other to correctly mimic what would happen in your application. The problem is that EF Core will automatically _track_ all the entities that were read or written to the database across all the three stages which can hide errors in the database code you are testing. For instance you might write some data into the database in the SETUP, but that tracked data can cover over problems in your ATTEMPT, e.g. in SETUP you write a `Book` class with collection of `Review` classes. In the ATTEMPT stage you that `Book` and you forget the `.Include(book => book.Reviews)`. Because of the tracked entities the `Book` will have the `Reviews` collection filled, when in real use the `Reviews` collection wouldn't be filled.
+
+There are a few ways to fix this, but adding the following line of code `context.ChangeTracker.Clear()` at the end of the SETUP and ATTEMPT stage will stop this issue. The code below shows this in action.
+
+``c#
+[Fact]
+public void TestBookDbContextAddFourBooksLoadRelationshipsOk()
+{
+    //SETUP
+    var options = SqliteInMemory.CreateOptions<BookDbContext>();
+    using var context = new BookDbContext(options);
+    context.Database.EnsureCreated();
+    context.SeedDatabaseFourBooks();
+
+    context.ChangeTracker.Clear();
+
+    //ATTEMPT
+    var book = context.Books.First();
+    book.Price = 123;
+    context.SaveChanges(); 
+
+    //VERIFY
+    context.ChangeTracker.Clear();
+    var verifyBook = context.Books.First();
+    verifyBook.Price.ShouldEqual(123);
+}
+```
 
 _NOTE: See [this section](https://www.thereformedprogrammer.net/new-features-for-unit-testing-your-entity-framework-core-5-code/#how-to-make-sure-your-ef-core-accesses-match-the-real-world-usage) in the "Changes in EfCore.TestSupport 5" article for a deeper explanation._  
 
-## 5. Your DbContext needs a constructor taking in `DbContextOptions<YourDbContext>` 
+## 6. Your DbContext needs a constructor taking in `DbContextOptions<YourDbContext>` 
 
 You need a way to provide the database options to your DbContext. This is done via a constructor in your DbContext which has a `DbContextOptions<YourDbContext> options` parameter, which is normal for ASP.NET Core - see [this example](https://github.com/JonPSmith/EfCore.TestSupport/blob/master/DataLayer/BookApp/EfCode/BookContext.cs). 
 
