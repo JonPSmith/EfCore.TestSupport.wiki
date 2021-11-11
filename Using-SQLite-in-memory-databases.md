@@ -1,4 +1,4 @@
-SQLite has an in-memory mode that makes using  SQLite in-memory databases easy to use. The positives are that an in-memory database obeys the [5 rules for EF Core tests](https://github.com/JonPSmith/EfCore.TestSupport/wiki/Rules-for-tests-using-EF-Core) plus some extra . 
+SQLite has an in-memory mode that makes using  SQLite in-memory databases easy to use. The positives are that an in-memory database obeys the [6 rules for EF Core tests](https://github.com/JonPSmith/EfCore.TestSupport/wiki/Rules-for-tests-using-EF-Core) plus some extra . 
 
 1. Rule 1 - The database is unique, not only to the test class but to the test method.
 2. Rule 2 - The database is empty, which is a good starting point for a unit test.
@@ -70,7 +70,7 @@ context.Database.EnsureCreated();
 
 ## Working with multiple context instances - WARNING!
 
-Rule 4, says you must make sure your database test match your real-world usage. This means you need to you have to find a way to stop EF Core from tracking entities across the the three stages of a test, i.e. SETUP, ATTEMPT, and VERIFY. The classic way to do this is to have a using block e.g., `using (var context = new BookContext(options)) {...}` for each stage. This doesn't work so well with a SQLite in-memory database since version 5.0.0 of this library. This section shows how to get around this iss
+Rule 5, says you must make sure your database test match your real-world usage. This means you need to you have to find a way to stop EF Core from tracking entities across the the three stages of a test, i.e. SETUP, ATTEMPT, and VERIFY. The classic way to do this is to have a using block e.g., `using (var context = new BookContext(options)) {...}` for each stage. This doesn't work so well with a SQLite in-memory database since version 5.0.0 of this library. This section shows how to get around this iss
 
 The `SqliteInMemory.CreateOptions<MyDbContext>()` method returns a class that implements `DbContextOptions<MyDbContext>` needed by the database, but now also implements `IDisposable`. This is done to dispose SQLite's connection (which contains the in-memory data) when the context is disposed. (I didn't do that in the version 3.2.0, and I should have because the database should be disposed at the end.)
 
