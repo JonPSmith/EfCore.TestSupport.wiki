@@ -1,5 +1,5 @@
 #### Articles/Videos
-* [PostgreSQL support added](https://www.thereformedprogrammer.net/using-postgresql-in-dev-part-2-testing-against-a-postgresql-database/)
+* [Testing against a PostgreSQL db](https://www.thereformedprogrammer.net/using-postgresql-in-dev-part-2-testing-against-a-postgresql-database/)
 * [Changes in EfCore.TestSupport 5](https://www.thereformedprogrammer.net/new-features-for-unit-testing-your-entity-framework-core-5-code/)
 * [Testing with production data](https://www.thereformedprogrammer.net/getting-better-data-for-unit-testing-your-ef-core-applications/)
 * [Using an in-memory database (old)](https://www.thereformedprogrammer.net/using-in-memory-databases-for-unit-testing-ef-core-applications/) 
