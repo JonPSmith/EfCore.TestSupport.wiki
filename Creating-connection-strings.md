@@ -10,7 +10,7 @@ If you are going to use this library to help create SQL Server or PostgreSQL dat
 {
   "ConnectionStrings": {
     "UnitTestConnection": "Server=(localdb)\\mssqllocaldb;Database=EfCore.TestSupport-Test;Trusted_Connection=True;MultipleActiveResultSets=true",
-    "PostgreSqlConnection": "host=localhost;Database=TestSupport-Test;Username=postgres;Password=your-password",
+    "PostgreSqlConnection": "host=127.0.0.1;Database=TestSupport-Test;Username=postgres;Password=your-password",
   }
 }
 ```
