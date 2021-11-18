@@ -2,7 +2,7 @@ EfCore.TestSupport version 5.1.0 added methods that will create options to provi
 
 *NOTE: you need at least unit test class-level unique databases when using xUnit, because xUnit runs all the unit test classes in parallel, and you don't want multiple unit tests trying to update the same database!*
 
-## The `CreatePostgreSqlUniqueDatabaseOptions()` extension method
+## The `CreatePostgreSqlUniqueClassOptions()` extension method
 
 This returns an EF Core options for a PostgreSQL database using the base connection string `PostgreSqlConnection` from the `appsettings.json` file (see [this docs page](https://github.com/JonPSmith/EfCore.TestSupport/wiki/Creating-connection-strings) about this file) but the name of the database now has the type name of the object (which should be `this`) as a suffix. See test code below
 
@@ -12,7 +12,7 @@ public void TestPostgreSqlUniqueClassOk()
 {
     //SETUP
     //ATTEMPT
-    var options = this.CreatePostgreSqlUniqueDatabaseOptions<BookContext>();
+    var options = this.CreatePostgreSqlUniqueClassOptions<BookContext>();
     using (var context = new BookContext(options))
     {
         //VERIFY
@@ -29,7 +29,7 @@ The SQL Server options extension methods have an optional parameter that allows 
 
 ```c#
 //... previous code removed to focus on the feature
-var options2 = this.CreatePostgreSqlUniqueDatabaseOptions<BookContext>(
+var options2 = this.CreatePostgreSqlUniqueClassOptions<BookContext>(
     builder => builder.UseQueryTrackingBehavior(QueryTrackingBehavior.NoTracking));
 using (var context = new BookContext(options2))
 {
@@ -77,22 +77,18 @@ using var context = new BookContext(options);
 
 ## How to get an empty database with the correct schema
 
-There are two ways to create an empty database with the correct schema. The obvious one is to call `EnsureDeleted`, followed by `EnsureCreated`. This works but takes a long time - 12 seconds on my Windows PC. 
+There are two ways to create an empty database with the correct schema. The obvious one is to call `EnsureDeleted`, followed by `EnsureCreated`. This takes 350 ms. on my Windows PC with the PostgreSQL server running in a Windows Subsystem for Linux, known as WSL - see [this article](https://www.thereformedprogrammer.net/using-postgresql-in-development-part-1-installing-postgresql-on-windows/) about how I set that up. 
 
-In corresponding with [Shay Rojansky via EF Core issues](https://github.com/dotnet/efcore/issues/26541#issuecomment-961766902) that there was a method within the [npgsql.efcore.pg repo](https://github.com/npgsql/efcore.pg) that is uses within EF Core's internal testing code  called `EnsureClean`. With permission from the EF Core team I have copied this method into this library - see the code below
+In corresponding with [Shay Rojansky via EF Core issues](https://github.com/dotnet/efcore/issues/26541) we came up another way that is much faster (about 80 ms. on my PC) and follows the same approach as the SQL Server `EnsureClean` method. Therefore I have added a PostgreSQL version of the `EnsureClean` method - see the code below
 
 ```c#
-var options = this.CreatePostgreSqlUniqueDatabaseOptions<BookContext>();
+var options = this.CreatePostgreSqlUniqueClassOptions<BookContext>();
 using var context = new BookContext(options);
 
 context.Database.EnsureCreated(); 
 ```
 
-This takes 4 seconds, which is significantly faster than  `EnsureDeleted` + `EnsureCreated`.
-
 ### The `EnsureClean`'s `setUpSchema` parameter
 
-NOTE: The `EnsureClean` method has a parameter boolean parameter called `setUpSchema` that defaults to true. If you set this to false then it doesn't call the `EnsureClean` method, which allows you to use another way to set the database schema, such as via a migration.
-
-**WARNING**: The `EnsureClean` method doesn't delete the default named EF Core migration table, so if you want to call `EnsureClean(false)` followed by `context.Database.Migrate()`, then you must set a different migration table name - see the [TestEnsureCleanApplyMigrationOk test method](https://github.com/JonPSmith/EfCore.TestSupport/blob/master/Test/UnitTests/TestDataLayer/TestPostgreSqlHelpers.cs) for an example of using a different migration table name.
+NOTE: The `EnsureClean` method has a parameter boolean parameter called `setUpSchema` that defaults to true. If you set this to false then it doesn't call the `EnsureClean` method, which allows you to use another way to set the database schema, such as via a migration. Unlike the SQL Server `EnsureClean` method it deletes all migration history tables, so you can apply a normal migration and it will work.
 
