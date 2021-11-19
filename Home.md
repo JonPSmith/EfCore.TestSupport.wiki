@@ -2,6 +2,13 @@
 
 The NuGet package [EfCore.TestSupport](https://www.nuget.org/packages/EfCore.TestSupport/) is a library containing methods to help you unit test applications that use [Entity Framework Core](https://docs.microsoft.com/en-us/ef/core/index) for database access. The examples in this documentation uses [xUnit](https://xunit.net/), but these methods can be used with other unit test packages.
 
+It has specific database code for:
+
+- SQL Server
+- PostgreSQL
+- Cosmos DB
+- Plus an in-memory database using SQLite (faster for simple EF Core databases) 
+
 ## What versions does this documentation cover?
 
 Since the release of EF Core 5 I couldn't differentiate between EF Core version using netstandard, so from EF Core 5 onward the first number in the version number of this library defines what version of EF Core it works for. So
