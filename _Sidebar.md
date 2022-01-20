@@ -1,4 +1,4 @@
-#### Articles/Videos
+#### Articles
 * [Testing against a PostgreSQL db](https://www.thereformedprogrammer.net/using-postgresql-in-dev-part-2-testing-against-a-postgresql-database/)
 * [Changes in EfCore.TestSupport 5](https://www.thereformedprogrammer.net/new-features-for-unit-testing-your-entity-framework-core-5-code/)
 * [Testing with production data](https://www.thereformedprogrammer.net/getting-better-data-for-unit-testing-your-ef-core-applications/)
