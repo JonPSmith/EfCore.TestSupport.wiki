@@ -14,6 +14,7 @@
    * [[Using SQL Server databases]]
        * [[Run SQL Server script]]
    * [[Using PostgreSQL databases]]
+   * [[EnsureClean your database]]
    * [[Using Cosmos DB databases]]
    * [[Tools for capturing EF Core logging]]
    * [[Delete all test databases]]
