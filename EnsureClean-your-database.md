@@ -1,6 +1,6 @@
 The EfCore.TestSupport library has a extension method called `EnsureClean` which is fast way of resetting a test database's schema to match the current EF Core's Model of the database, and also leaves the database with not data (rows) in it. Its effectively a quicker version of calling `EnsureDeleted` / `EnsureCreated`. 
 
-The `EnsureClean` works with SQL Server, and the code came from the EF Core code (with their permission). The PostgreSQL version came from a [stack overflow answer](see https://stackoverflow.com/a/13823560/1434764) and some help from Shay Rojansky (github @roji) on the EF Core team.
+The `EnsureClean` works with SQL Server, and the code came from the EF Core code (with their permission). The PostgreSQL version came from a [stack overflow answer](https://stackoverflow.com/a/13823560/1434764) and some help from Shay Rojansky (github @roji) on the EF Core team.
 
 You use this method in the same way as a `EnsureCreated`, e.g.
 
