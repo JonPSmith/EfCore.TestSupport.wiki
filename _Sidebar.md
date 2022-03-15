@@ -18,6 +18,7 @@
    * [[Using Cosmos DB databases]]
    * [[Tools for capturing EF Core logging]]
    * [[Delete all test databases]]
+* [[Handling ILogger in your tests]]
 * [[Seed from Production feature]]
    * [1a. Extract stage](https://github.com/JonPSmith/EfCore.TestSupport/wiki/Seed-from-Production---Extract-stage)
    * [1b. Anonymization data](https://github.com/JonPSmith/EfCore.TestSupport/wiki/Seed-from-Production---Anonymization)
