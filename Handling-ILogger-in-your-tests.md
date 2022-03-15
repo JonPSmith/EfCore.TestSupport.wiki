@@ -20,7 +20,7 @@ If you want a non-generic `ILogger`, then you use the code below:
 
 ```c#
 public List<LogOutput> Logs { get; } = new List<LogOutput>();
-ILogger xx = new LoggerFactory(
+ILogger logger = new LoggerFactory(
      new[] { new MyLoggerProviderActionOut(Logs.Add) })
     .CreateLogger("category name");
 ```
@@ -28,11 +28,11 @@ ILogger xx = new LoggerFactory(
 
 ## Adding loggers to dependency injection (DI)
 
-With complex code with lots of setup its sometimes useful to setup the code used in your Program file. If any of the code uses a `ILogger` / `ILogger<T>`, then your setup of the services will fail with a exception saying "Unable to resolve service...". You have two options to handle logging:
+With complex code with lots of setup its sometimes useful to setup the code used in your Program file. If any of the code uses a `ILogger` / `ILogger<T>`, then your setup of the services will fail with a exception saying "Unable to resolve service..." (see `TestDependencyInjectionFailIfNoLogger` test in the [TestMyLoggerProviderActionOut](https://github.com/JonPSmith/EfCore.TestSupport/blob/master/Test/UnitTests/TestDataLayer/TestMyLoggerProviderActionOut.cs) class) . You have two options to handle logging in DI.
 
 ## You don't want to inspect any logs
 
-The simple approach is to use `AddLogging`, which means any code that uses a `ILogger<T>` service will work.
+The simple approach is to use `AddLogging`, which means any code that uses a `ILogger<T>` service will work, but you won't see the log output.
 
 ```c#
 var services = new ServiceCollection();
@@ -62,4 +62,4 @@ var serviceProvider = services.BuildServiceProvider();
 
 _NOTE: See the `TestAddingLoggerInDependencyInjection` test method in the [TestMyLoggerProviderActionOut](https://github.com/JonPSmith/EfCore.TestSupport/blob/master/Test/UnitTests/TestDataLayer/TestMyLoggerProviderActionOut.cs) class for a full test._
 
-My tests says that you can both `services.AddLogging()` and registered `services.AddSingleton<ILogger...` works too. See the `TestAddingLoggerInDependencyInjectionWithAddLogging` test method in the [TestMyLoggerProviderActionOut](https://github.com/JonPSmith/EfCore.TestSupport/blob/master/Test/UnitTests/TestDataLayer/TestMyLoggerProviderActionOut.cs) class
+My tests says that you can have both `services.AddLogging()` and registered `services.AddSingleton<ILogger...` together - you will get the logging from the specified logging type and any other logging will be discarded. See the `TestAddingLoggerInDependencyInjectionWithAddLogging` test method in the [TestMyLoggerProviderActionOut](https://github.com/JonPSmith/EfCore.TestSupport/blob/master/Test/UnitTests/TestDataLayer/TestMyLoggerProviderActionOut.cs) class
