@@ -67,11 +67,11 @@ public void TestSqlServerUniqueMethodOk()
 
 ## Obtaining EF Core logging data 
 
-Its often useful to see what EF Core is doing when something isn't working properly. The `CreateUniqueMethodOptionsWithLogTo<T> method returns the logs. Below is a simple version that captures the logs into a list, but more complex options are possible - see [[Tools for capturing EF Core logging]] for more details.
+Its often useful to see what EF Core is doing when something isn't working properly. The `CreateUniqueClassOptionsWithLogTo<T>` or  `CreateUniqueMethodOptionsWithLogTo<T>` methods returns the logs. Below is a simple version that captures the logs into a list, but more complex options are possible - see [[Tools for capturing EF Core logging]] for more details.
 
 ```c#
 var logs = new List<string>();
-var options = this.CreateUniqueMethodOptionsWithLogTo<BookContext>(log => logs.Add(log));
+var options = this.CreateUniqueClassOptionsWithLogTo<BookContext>(log => logs.Add(log));
 using var context = new BookContext(options);
 //... rest of test left out
 ```
