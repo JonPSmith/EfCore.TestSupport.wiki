@@ -65,7 +65,7 @@ public void TestSqlServerUniqueMethodOk()
 
 *NOTE: You shouldn't really need the `CreateUniqueMethodOptions<T>` method, as xUnit runs the methods inside a test class serially, so `CreateUniqueClassOptions<T>` should be enough to avoid parallel unit tests accessing the same database.*
 
-## Obtaining EF Core logging data 
+## Creating a new database, which returns EF Core's logging data 
 
 Its often useful to see what EF Core is doing when something isn't working properly. The `CreateUniqueClassOptionsWithLogTo<T>` or  `CreateUniqueMethodOptionsWithLogTo<T>` methods returns the logs. Below is a simple version that captures the logs into a list, but more complex options are possible - see [[Tools for capturing EF Core logging]] for more details.
 
