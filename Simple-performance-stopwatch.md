@@ -1,12 +1,13 @@
-I often needed to know how long a process took. I do use [BenchmarkDotNet](https://github.com/dotnet/BenchmarkDotNet), but often I want a simpler method. My solution is [`TimeThings`](https://github.com/JonPSmith/EfCore.TestSupport/blob/master/TestSupport/EfHelpers/TimeThings.cs). `TimeThings` is very easy to use and I usually `TimeThings` in my Xunit unit tests (it only add ~2ms. to the test), **BUT you must understand that most unit tests run in parallel, which affect the time a process takes** (see [this section]() on how to get the correct time).
+I often needed to know how long a process took. I do use [BenchmarkDotNet](https://github.com/dotnet/BenchmarkDotNet), but often I want a simpler method. My solution is [`TimeThings`](https://github.com/JonPSmith/EfCore.TestSupport/blob/master/TestSupport/EfHelpers/TimeThings.cs). `TimeThings` is very easy to use and I usually `TimeThings` in my Xunit unit tests (it only add ~2ms. to the test), **BUT you must understand that most unit tests run in parallel, which affect the time a process takes** (see [this section]() on how to run your unit test to get a "correct" time).
 
 ## An example of using the `TimeThings` in Xunit unit tests
 
 ```c#
-[Fact]
+
 public class TestTimeThings(ITestOutputHelper output) 
 //The ITestOutputHelper is Xunit's way to return a string to your Test Explorer
 {
+   [Fact]
     public void TestWithTimeThings()
     {
         //SETUP                  
