@@ -27,13 +27,9 @@ public class TestTimeThings(ITestOutputHelper output)
 
 The default message returns a string with a time, e.g., "took 1.64 ms.", which comes up in your Test Explorer (assuming that the your process doesn't throw an Exception). 
 
-_NOTE: The time in the string is "scaled" , i.e. it will look at the time and give you the time in  _
+The `TimeThings` class has some optional parameters you can use, like `message` and `numRuns` - see below the method 
 
-to make it easier to understand
-
-The `TimeThings` class has some optional parameters you can use, like `message` and `numRuns` - see the 
-
-```
+```c#
 /// <summary>
 /// This will measure the time it took from this class being created to it being disposed and writes out to xUnit ITestOutputHelper
 /// </summary>
@@ -48,6 +44,21 @@ public TimeThings(ITestOutputHelper output, string message = "", int numRuns = 0
 So, if you used the `TimeThings` class with `new TimeThings(output, "read data", 500)`, you would get the string 
 
 `500 x read data took 23.45 ms., ave. per run = 46.90 us.`
+
+The overall time is shown in ms., but if you set the `numRuns` parameter, then the "ave. per run" time will be "scaled" , i.e. it will look at the time and give you the time that is easier to understand. The private `TimeScaled` method does this.
+
+```c#
+private string TimeScaled(double timeMilliseconds)
+{
+    if (timeMilliseconds > 5 * 1000)
+        return $"{timeMilliseconds / 1000:F3} sec.";      //Seconds
+    if (timeMilliseconds > 5)
+        return $"{timeMilliseconds:#,###.00} ms.";        //Milliseconds
+    if (timeMilliseconds > 5 / 1000.0)
+        return $"{timeMilliseconds * 1000:#,###.00} us."; //Microseconds
+    return $"{timeMilliseconds * 1000_000:#,###.0} ns.";  //Nanoseconds
+}
+```
 
 ## `TimeThings` used outside of Xunit unit tests
 
