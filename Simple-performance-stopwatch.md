@@ -7,7 +7,7 @@ I often needed to know how long a process took. I do use [BenchmarkDotNet](https
 public class TestTimeThings(ITestOutputHelper output) 
 //The ITestOutputHelper is Xunit's way to return a string to your Test Explorer
 {
-   [Fact]
+    [Fact]
     public void TestWithTimeThings()
     {
         //SETUP                  
