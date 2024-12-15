@@ -1,13 +1,17 @@
 I often needed to know how long a process took. I do use [BenchmarkDotNet](https://github.com/dotnet/BenchmarkDotNet), but often I want a simpler method, and My solution is [`TimeThings`](https://github.com/JonPSmith/EfCore.TestSupport/blob/master/TestSupport/EfHelpers/TimeThings.cs). `TimeThings` is very easy to use and very flexible (see next section), but its nowhere as good at `BenchmarkDotNet`, but it only add ~2ms to the performance test. I use `TimeThings` to get a "quick and dirty" performance while I'm building a new application, but if performance is important   I use `BenchmarkDotNet` to get accurate timing, for instance I used `BenchmarkDotNet` in my [Net.DistributedFileStoreCache](https://github.com/JonPSmith/Net.DistributedFileStoreCache/blob/main/ConsoleBenchmark/Program.cs).  
 
+
 ## `TimeThings` used in Xunit unit tests
 
-I usually `TimeThings` in my Xunit unit tests, and the code below shows a basic use, but you be aware most unit tests run in parallel, which affect the time a process takes - see [this section]() on how to run your unit test to get a "correct" time).
+I usually `TimeThings` in my Xunit unit tests, and the code below shows a basic use, but you be aware most unit tests run in parallel, which affect the time a process takes. Therefore you need to run the Xunit's test that contains a `TimeThings` **on its own** to get the correct performance timing (or if you have one unit test class that contains multiple `TimeThings`s, then you can run all of the unit tests in the class because each unit test is run sequentially in a test class). The code below shows a Xunit with the a `TimeThings` - the result performance time is sent to your Test Explorer's output panel.
+
 
 ```c#
-public class TestTimeThings(ITestOutputHelper output) 
-//The ITestOutputHelper is Xunit's way to return a string to your Test Explorer
+public class PerfBookJsonContext
 {
+    private readonly ITestOutputHelper _output;
+    public PerfBookJsonContext(ITestOutputHelper output) => _output = output;
+
     [Fact]
     public void TestWithTimeThings()
     {
@@ -15,7 +19,7 @@ public class TestTimeThings(ITestOutputHelper output)
         //your test setup
 
         //ATTEMPT
-        using (new TimeThings(output))
+        using (new TimeThings(output)) //The performance time it sent to your 
         {
             //your process you need to test and 
         }
@@ -23,9 +27,35 @@ public class TestTimeThings(ITestOutputHelper output)
         //VERIFY
         //your test checks
     }
+}
 ```
 
-The default message returns a string with a time, e.g., "took 1.64 ms.", which comes up in your Test Explorer (assuming that the your process doesn't throw an Exception). 
+## `TimeThings` used in outside of Xunit
+
+The `TimeThings` has a version which takes an [`Action<TimeThingResult>`](https://github.com/JonPSmith/EfCore.TestSupport/blob/master/TestSupport/EfHelpers/TimeThingResult.cs) which is fills in the performance data when the `TimeThings` is disposed.
+
+```c#
+[Fact]
+public void TestTimeThingResultReturn()
+{
+    //SETUP                  
+    TimeThingResult result = null;
+
+    //ATTEMPT
+    using (new TimeThings(x => result = x))
+    {
+        Thread.Sleep(10);
+    }
+
+    //VERIFY
+    //your test checks
+}
+```
+
+## The `TimeThings`'s result data
+
+- `new TimeThings(output)` : returns a string showing the time, e.g., "took 1.64 ms."
+- `new TimeThings(output, "Read book")` : This message took
 
 The `TimeThings` class has some optional parameters you can use, like `message` and `numRuns` - see below the method 
 
