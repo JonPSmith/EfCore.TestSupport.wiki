@@ -1,4 +1,4 @@
-I often needed to know how long a process took. I do use [BenchmarkDotNet](https://github.com/dotnet/BenchmarkDotNet), but often I want a simpler method, and My solution is [`TimeThings`](https://github.com/JonPSmith/EfCore.TestSupport/blob/master/TestSupport/EfHelpers/TimeThings.cs). `TimeThings` is very easy to use and very flexible (see next section), but its nowhere as good at `BenchmarkDotNet`, but it only adds ~0.3 ms to the performance test. I use `TimeThings` to get a "quick and dirty" performance while I'm building a new application, but if performance is important   I use `BenchmarkDotNet` to get accurate timing, for instance I used `BenchmarkDotNet` in my [Net.DistributedFileStoreCache](https://github.com/JonPSmith/Net.DistributedFileStoreCache/blob/main/ConsoleBenchmark/Program.cs).  
+I often needed to know how long a process took. I could use [`BenchmarkDotNet`](https://github.com/dotnet/BenchmarkDotNet), but `BenchmarkDotNet` its takes a long time to get the results and hard to setup so I built simpler performance method, called [`TimeThings`](https://github.com/JonPSmith/EfCore.TestSupport/blob/master/TestSupport/EfHelpers/TimeThings.cs). `TimeThings` is easy to use, (only needs three lines of code), you can add `TimeThings` to your unit tests, and its pretty fast (~0.3 ms) so doesn't slow down your unit tests. I usually use `TimeThings` to get a "quick and dirty" performance while I'm building a new application. However if the code performance is important I use `BenchmarkDotNet` to get accurate timing, for instance I used `BenchmarkDotNet` in  performance is important [Net.DistributedFileStoreCache](https://github.com/JonPSmith/Net.DistributedFileStoreCache/blob/main/ConsoleBenchmark/Program.cs).
 
 
 ## `TimeThings` used in Xunit unit tests
@@ -68,7 +68,7 @@ And here are the types of output string you would get for the three possibilitie
 | new TimeThings(_output, "Sample 1")  |  "Sample 1 took 1.64 ms." |
 | new TimeThings(_output, "read book", 500)  |  "500 x read book took 23.45 ms., ave. per run = 46.90 us." |
 
-Note that the third version will return an average time by dividing the overall time but the number of, which is scaled to make the timing more useful. The time types are
+Note that the third version will return an average time by just dividing the overall time but the number of `numRuns`, which is scaled to make the timing more useful. The time types are:
 
 
 | short name | full name |
