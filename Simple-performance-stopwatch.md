@@ -54,43 +54,30 @@ public void TestTimeThingResultReturn()
 
 ## The `TimeThings`'s result data
 
-- `new TimeThings(output)` : returns a string showing the time, e.g., "took 1.64 ms."
-- `new TimeThings(output, "Read book")` : This message took
-
-The `TimeThings` class has some optional parameters you can use, like `message` and `numRuns` - see below the method 
+The `TimeThings` examples shown so far only uses the first parameter, but there are two optional parameters. Here is the Xunit's `TimeThings` class:
 
 ```c#
-/// <summary>
-/// This will measure the time it took from this class being created to it being disposed and writes out to xUnit ITestOutputHelper
-/// </summary>
-/// <param name="output">On dispose it will write the result to the output</param>
-/// <param name="message">Optional: a string to show in the result. Useful if you have multiple timing in one unit test.</param>
-/// <param name="numRuns">Optional: if the timing covers multiple runs of something, then set numRuns to the number of runs and it will give you the average per run</param>
 public TimeThings(ITestOutputHelper output, string message = "", int numRuns = 0)
-{
-   // rest of code left out
 ```
 
-So, if you used the `TimeThings` class with `new TimeThings(output, "read data", 500)`, you would get the string 
+And here are the types of output string you would get for the three possibilities. 
 
-`500 x read data took 23.45 ms., ave. per run = 46.90 us.`
+| new TimeThings  | output string |
+| ------------- | ------------- |
+| new TimeThings(_output)  | "took 1.64 ms."  |
+| new TimeThings(_output, "Sample 1")  |  "Sample 1 took 1.64 ms." |
+| new TimeThings(_output, "read book", 500)  |  "500 x read book took 23.45 ms., ave. per run = 46.90 us." |
 
-The overall time is shown in ms., but if you set the `numRuns` parameter, then the "ave. per run" time will be "scaled" , i.e. it will look at the time and give you the time that is easier to understand. The private `TimeScaled` method does this.
+Note that the third version will return an average time by dividing the overall time but the number of, which is scaled to make the timing more useful. The time types are
 
-```c#
-private string TimeScaled(double timeMilliseconds)
-{
-    if (timeMilliseconds > 5 * 1000)
-        return $"{timeMilliseconds / 1000:F3} sec.";      //Seconds
-    if (timeMilliseconds > 5)
-        return $"{timeMilliseconds:#,###.00} ms.";        //Milliseconds
-    if (timeMilliseconds > 5 / 1000.0)
-        return $"{timeMilliseconds * 1000:#,###.00} us."; //Microseconds
-    return $"{timeMilliseconds * 1000_000:#,###.0} ns.";  //Nanoseconds
-}
-```
 
-## `TimeThings` used outside of Xunit unit tests
+| short name | full name |
+| --------- | ------------- |
+| sec. | Seconds |
+| ms. | Milliseconds |
+| us. | Microseconds |
+| ns. | Nanoseconds |
 
-There is a version of the `TimeThings` which return a [`TimeThingResult`](https://github.com/JonPSmith/EfCore.TestSupport/blob/master/TestSupport/EfHelpers/TimeThingResult.cs) which contains 
+END
+
 
