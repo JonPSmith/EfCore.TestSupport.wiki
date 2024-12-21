@@ -3,7 +3,7 @@ I often needed to know how long a process took. I could use [`BenchmarkDotNet`](
 
 ## `TimeThings` used in Xunit unit tests
 
-I usually `TimeThings` in my Xunit unit tests, and the code below shows a basic use, but you be aware most unit tests run in parallel, which affect the time a process takes. Therefore you need to run the Xunit's test that contains a `TimeThings` **ON ITS OWN TO GET THE CORRECT PERFORMANCE TIMING**. The code below shows a Xunit with the a `TimeThings` - the result performance time is sent to your Test Explorer's output panel.
+I usually `TimeThings` in my Xunit unit tests, and the code below shows a basic use, but you be aware most unit tests run in parallel, which affect the time a process takes. Therefore you need to **run the Xunit's ON ITS OWN to get the correct performance timing**. The code below shows a Xunit with the a `TimeThings` - the result performance time is sent to your Test Explorer's output panel.
 
 
 ```c#
